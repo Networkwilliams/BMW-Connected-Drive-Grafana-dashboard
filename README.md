@@ -1,0 +1,86 @@
+# BMW CarData Grafana Dashboard
+
+Shows fuel, range, mileage, locks, doors and 12V battery for your BMW in Grafana, using BMW's official [CarData](https://bmw-cardata.bmwgroup.com/customer/public/home) service.
+
+**Your BMW password is never needed or stored.** You sign in on BMW's own website and approve this app there.
+
+```
+Car -> BMW CarData stream -> bmw_cardata.py (port 8898) -> Grafana
+```
+
+## 1. Set up CarData with BMW
+
+You must be the main user of the car in your BMW account.
+
+1. Sign in at [bmw.co.uk](https://www.bmw.co.uk), open your vehicle overview and choose **BMW CarData**.
+2. Create a CarData client and copy the **client ID**.
+3. Switch on both **CarData API** and **CarData Stream**. If one gives an error, wait 30 seconds, reload the page and try again.
+4. In the stream's data selection, tick these fields and save:
+
+| Field | Used for |
+|---|---|
+| `vehicle.vehicle.travelledDistance` | Odometer |
+| `vehicle.drivetrain.fuelSystem.level` | Fuel % |
+| `vehicle.drivetrain.fuelSystem.remainingFuel` | Fuel in litres |
+| `vehicle.drivetrain.fuelSystem.remainingFuelRange` | Range |
+| `vehicle.cabin.door.lock.status` | Locks |
+| `vehicle.cabin.door.row1.driver.isOpen` | Doors |
+| `vehicle.cabin.door.row1.passenger.isOpen` | Doors |
+| `vehicle.cabin.door.row2.driver.isOpen` | Doors |
+| `vehicle.cabin.door.row2.passenger.isOpen` | Doors |
+| `vehicle.body.trunk.isOpen` | Boot |
+| `vehicle.body.hood.isOpen` | Bonnet |
+| `vehicle.electricalSystem.battery.voltage` | 12V battery |
+
+## 2. Run it
+
+```bash
+cp .env.example .env        # then put your client ID in .env
+docker compose build
+docker compose run --rm bmw login
+docker compose up -d
+```
+
+`login` prints a BMW link. Open it, sign in and approve. You only do this once, unless the app is off for more than about two weeks.
+
+Check it at `http://localhost:8898`. **Values stay empty until the car next sends data**, so lock and unlock it or take a short drive.
+
+To try it without a car: `docker compose run --rm -p 8898:8898 bmw demo`
+
+## 3. Add the dashboard
+
+1. In Grafana, install the **Infinity** data source plugin and add an Infinity data source.
+2. Import `bmw-dashboard.json`.
+3. At the top of the dashboard, set **API address** to where the app runs, such as `http://192.168.0.10:8898`.
+
+## If something looks wrong
+
+`docker compose logs -f bmw` shows what is happening. The `status` value at port 8898 means:
+
+| Status | What to do |
+|---|---|
+| `connected` | Working. If values are empty, wait for the car to send some. |
+| `login_required` | Run the `login` command again. |
+| `rejected` | Check that CarData Stream is on, and that no other app is using it. BMW allows one connection per account. |
+| `dropped`, `disconnected` | It retries by itself. |
+
+- **Mileage or range is wrong by about 1.6 times:** BMW often leaves out the unit. Change `RAW_DISTANCE_UNIT` in `.env` between `mi` and `km`.
+- **Fuel % is empty but litres are not:** set `TANK_LITRES` in `.env`.
+- **A field never appears:** `http://localhost:8898/fields` lists what your car has sent.
+
+After changing `.env`, run `docker compose up -d`.
+
+## Security
+
+- Keep `.env` and `data/` out of Git. `.gitignore` already does this.
+- The service has no password and shows your VIN, so keep it on your home network.
+- Location is left out unless you set `SHOW_LOCATION=true` and select the location fields with BMW.
+
+## Tests
+
+```bash
+pip install -r requirements.txt pytest amqtt
+pytest
+```
+
+They run against a pretend BMW sign-in server and message broker.

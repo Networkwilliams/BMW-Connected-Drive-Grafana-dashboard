@@ -1,0 +1,12 @@
+services:
+  bmw:
+    build: .
+    env_file: .env
+    ports:
+      - "8898:8898"
+    volumes:
+      - bmw-data:/data
+    restart: unless-stopped
+
+volumes:
+  bmw-data:
