@@ -1,0 +1,46 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt pytest amqtt
+      - run: pytest -q
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build the image
+        run: |
+          cp .env.example .env
+          docker compose config --quiet
+          docker compose build
+      - name: Check it serves demo data
+        run: |
+          docker compose run --rm -d --name demo -p 8898:8898 bmw demo
+          curl --silent --show-error --fail --retry 10 --retry-delay 1 --retry-all-errors \
+            http://localhost:8898/ | jq --exit-status '.status == "demo" and .vehicles[0].mileage == 12345'
+      - name: Show the log if that failed
+        if: failure()
+        run: docker logs demo

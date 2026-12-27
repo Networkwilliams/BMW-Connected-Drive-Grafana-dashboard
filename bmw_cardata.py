@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Serve live BMW CarData as JSON for Grafana.
 
-    python3 bmw_cardata.py login   link this app to your BMW account (once)
-    python3 bmw_cardata.py run     stream from BMW and serve JSON
+    python3 bmw_cardata.py run     sign in if needed, then stream and serve JSON
+    python3 bmw_cardata.py login   only sign in to BMW
     python3 bmw_cardata.py demo    serve made-up data, no BMW account needed
 
 Your BMW password is never needed here: you sign in on BMW's own website.
@@ -60,6 +60,10 @@ class LoginRequired(Exception):
     """The saved sign-in is missing or BMW no longer accepts it."""
 
 
+class LoginFailed(Exception):
+    """A new sign-in was tried and did not finish."""
+
+
 # ---------- files ----------
 
 def save_json(path, data):
@@ -113,8 +117,7 @@ def store_tokens(reply, previous=None):
 
 
 def login():
-    if not CLIENT_ID:
-        sys.exit("Set BMW_CLIENT_ID first. The README explains where to get it.")
+    """Print a BMW link, then wait for the user to sign in there."""
     verifier = secrets.token_urlsafe(32)
     digest = hashlib.sha256(verifier.encode()).digest()
     status, reply = post_form(f"{AUTH_URL}/device/code", {
@@ -125,10 +128,11 @@ def login():
         "code_challenge_method": "S256",
     })
     if status != 200:
-        sys.exit(f"BMW refused the request ({status} {reply.get('error', '')}). "
-                 "Check the client ID, and that both CarData switches are on.")
+        raise LoginFailed(
+            f"BMW refused the request ({status} {reply.get('error', '')}). "
+            "Check the client ID, and that both CarData switches are on.")
     link = reply.get("verification_uri_complete") or reply.get("verification_uri")
-    print(f"\nOpen this link and sign in to BMW:\n\n  {link}\n\n"
+    print(f"\nOpen this link and sign in with your BMW username and password:\n\n  {link}\n\n"
           f"Code, if asked: {reply['user_code']}\n\nWaiting...", flush=True)
 
     interval = int(reply.get("interval", 5))
@@ -143,14 +147,14 @@ def login():
         })
         if status == 200:
             store_tokens(tokens)
-            print("Linked. You can now start the app with: run")
+            print("Linked to BMW.", flush=True)
             return
         error = tokens.get("error", "")
         if error == "slow_down":
             interval += 5
         elif error != "authorization_pending":
-            sys.exit(f"Sign-in failed: {error or status}")
-    sys.exit("The code expired. Run login again.")
+            raise LoginFailed(f"Sign-in failed: {error or status}")
+    raise LoginFailed("The sign-in link expired.")
 
 
 def valid_tokens(force=False):
@@ -317,12 +321,12 @@ def stream_once(store, tokens):
 
 
 def stream_forever(store):
-    backoff, force = 10, False
+    backoff, force, asked = 10, False, False
     while True:
         started = time.time()
         try:
             tokens = valid_tokens(force)
-            force = False
+            force = asked = False
             outcome = stream_once(store, tokens)
             if outcome == "renew":
                 backoff = 10
@@ -331,7 +335,17 @@ def stream_forever(store):
             store.status = outcome
         except LoginRequired as error:
             store.status = "login_required"
-            log.error("%s. Run the login command.", error)
+            force = False
+            if not asked:  # ask once, not every few minutes forever
+                log.warning("BMW sign-in needed: %s", error)
+                try:
+                    login()
+                    continue
+                except LoginFailed as failure:
+                    asked = True
+                    log.error("%s Restart the app to get a new link.", failure)
+                except Exception as failure:
+                    log.warning("Could not reach BMW to sign in: %s", failure)
             time.sleep(60)
             continue
         except Exception as error:  # keep serving the last known data
@@ -393,11 +407,14 @@ def demo_store():
 def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     command = sys.argv[1] if len(sys.argv) == 2 else ""
+    if command in ("login", "run") and not CLIENT_ID:
+        sys.exit("Set BMW_CLIENT_ID first. The README explains where to get it.")
     if command == "login":
-        login()
+        try:
+            login()
+        except LoginFailed as error:
+            sys.exit(str(error))
     elif command in ("run", "demo"):
-        if command == "run" and not CLIENT_ID:
-            sys.exit("Set BMW_CLIENT_ID first. The README explains where to get it.")
         store = demo_store() if command == "demo" else Store()
         if command == "run":
             threading.Thread(target=stream_forever, args=(store,), daemon=True).start()

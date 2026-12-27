@@ -36,12 +36,13 @@ You must be the main user of the car in your BMW account.
 
 ```bash
 cp .env.example .env        # then put your client ID in .env
-docker compose build
-docker compose run --rm bmw login
-docker compose up -d
+docker compose up -d --build
+docker compose logs -f bmw
 ```
 
-`login` prints a BMW link. Open it, sign in and approve. You only do this once, unless the app is off for more than about two weeks.
+The first time, the log shows a BMW link. Open it within a few minutes, enter your BMW username and password **on BMW's page**, and approve. If the link expires, run `docker compose restart bmw` for a new one.
+
+The sign-in is remembered, so you only do this again if the app is off for more than about two weeks.
 
 Check it at `http://localhost:8898`. **Values stay empty until the car next sends data**, so lock and unlock it or take a short drive.
 
@@ -60,7 +61,7 @@ To try it without a car: `docker compose run --rm -p 8898:8898 bmw demo`
 | Status | What to do |
 |---|---|
 | `connected` | Working. If values are empty, wait for the car to send some. |
-| `login_required` | Run the `login` command again. |
+| `login_required` | Open the link in the log. If it has expired, run `docker compose restart bmw`. |
 | `rejected` | Check that CarData Stream is on, and that no other app is using it. BMW allows one connection per account. |
 | `dropped`, `disconnected` | It retries by itself. |
 
@@ -84,3 +85,7 @@ pytest
 ```
 
 They run against a pretend BMW sign-in server and message broker.
+
+GitHub Actions runs them on every push and pull request, then builds the Docker image and checks that it starts with demo data. To run it by hand: **Actions > Test > Run workflow**.
+
+The workflow needs no secrets. **Never type a password into a workflow**: this repo is public, so its run logs are too. The app itself runs on your own network, not in GitHub Actions, because it has to stay on to receive data and Grafana has to reach it.

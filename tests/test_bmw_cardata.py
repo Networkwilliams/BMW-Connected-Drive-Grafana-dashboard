@@ -141,6 +141,37 @@ def test_tokens_renew_only_when_needed(auth):
         app.valid_tokens(force=True)
 
 
+def test_run_asks_for_sign_in_then_connects(auth, broker, capsys):
+    store = app.Store()
+    threading.Thread(target=app.stream_forever, args=(store,), daemon=True).start()
+    wait_for(lambda: store.status == "connected")
+    assert "https://example.test/?c=ABCD" in capsys.readouterr().out
+
+
+def test_expired_sign_in_is_asked_only_once(auth, monkeypatch):
+    class Stop(BaseException):
+        pass
+
+    calls, sleeps = [], []
+
+    def fail():
+        calls.append(1)
+        raise app.LoginFailed("The sign-in link expired.")
+
+    def sleep(seconds):
+        sleeps.append(seconds)
+        if len(sleeps) == 3:
+            raise Stop
+
+    monkeypatch.setattr(app, "login", fail)
+    monkeypatch.setattr(app.time, "sleep", sleep)
+    store = app.Store()
+    with pytest.raises(Stop):
+        app.stream_forever(store)
+    assert len(calls) == 1
+    assert store.status == "login_required"
+
+
 def test_not_linked(auth):
     with pytest.raises(app.LoginRequired):
         app.valid_tokens()
