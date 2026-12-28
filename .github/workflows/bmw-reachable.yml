@@ -1,0 +1,22 @@
+name: BMW reachable
+
+# Run by hand. Contacts BMW's real servers without an account.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reachable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: python3 tests/check_bmw_reachable.py

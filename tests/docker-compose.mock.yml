@@ -1,0 +1,35 @@
+# The real app image, pointed at a pretend BMW. See the README.
+services:
+  mock:
+    image: python:3.13
+    working_dir: /tests
+    command: sh -c "pip install -q amqtt paho-mqtt && python -c 'import mock_bmw; mock_bmw.main()'"
+    environment:
+      MOCK_HOST: mock
+    volumes:
+      - .:/tests:ro
+      - certs:/certs
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8080/"]
+      interval: 2s
+      retries: 60
+
+  bmw:
+    build: ..
+    depends_on:
+      mock:
+        condition: service_healthy
+    environment:
+      BMW_CLIENT_ID: mock-client
+      BMW_AUTH_URL: http://mock:8080
+      BMW_MQTT_HOST: mock
+      SSL_CERT_FILE: /certs/cert.pem
+    volumes:
+      - certs:/certs:ro
+    ports:
+      - "8898:8898"
+
+volumes:
+  certs:

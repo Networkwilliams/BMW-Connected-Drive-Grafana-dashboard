@@ -44,3 +44,26 @@ jobs:
       - name: Show the log if that failed
         if: failure()
         run: docker logs demo
+
+  mock-bmw:
+    name: mock BMW connection
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      COMPOSE_FILE: tests/docker-compose.mock.yml
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Start the app and the mock BMW
+        run: docker compose up -d --build
+      - name: Check sign-in, live data and token renewal
+        run: python3 tests/check_mock.py
+      - name: Check it reconnects after a restart without signing in again
+        run: |
+          docker compose restart bmw
+          python3 tests/check_mock.py restarted
+      - name: Show the logs
+        if: always()
+        run: docker compose logs --tail 60

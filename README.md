@@ -86,6 +86,8 @@ pytest
 
 They run against a pretend BMW sign-in server and message broker.
 
-GitHub Actions runs them on every push and pull request, then builds the Docker image and checks that it starts with demo data. To run it by hand: **Actions > Test > Run workflow**.
+GitHub Actions runs them on every push and pull request, then builds the Docker image and checks that it starts with demo data. It also runs the finished app against a mock BMW (`tests/mock_bmw.py`): sign-in, live data, renewing the sign-in, and a restart. To run it by hand: **Actions > Test > Run workflow**.
 
-The workflow needs no secrets. **Never type a password into a workflow**: this repo is public, so its run logs are too. The app itself runs on your own network, not in GitHub Actions, because it has to stay on to receive data and Grafana has to reach it.
+**Actions > BMW reachable > Run workflow** checks that BMW's real servers respond. It uses no account, so it can't show whether your own sign-in or car works.
+
+Neither workflow needs secrets. **Never type a password into a workflow**: this repo is public, so its run logs are too. The app itself runs on your own network, not in GitHub Actions, because it has to stay on to receive data and Grafana has to reach it.
