@@ -48,11 +48,16 @@ Check it at `http://localhost:8898`. **Values stay empty until the car next send
 
 To try it without a car: `docker compose run --rm -p 8898:8898 bmw demo`
 
-## 3. Add the dashboard
+## 3. Open the dashboard
 
-1. In Grafana, install the **Infinity** data source plugin and add an Infinity data source.
-2. Import `bmw-dashboard.json`.
-3. At the top of the dashboard, set **API address** to where the app runs, such as `http://192.168.0.10:8898`.
+Grafana starts with the app, with the dashboard already set up. The first start takes a minute or two.
+
+1. On the same computer, open [http://localhost:3000/d/bmw-connected-drive](http://localhost:3000/d/bmw-connected-drive).
+2. Sign in with `admin` / `admin`, then choose a new password when asked.
+
+If port 3000 is taken, set `GRAFANA_PORT` in `.env`. To open Grafana from other devices, change the admin password first, then set `GRAFANA_BIND=0.0.0.0`.
+
+**Already have a Grafana?** Start only the app with `docker compose up -d --build bmw`. Then install the **Infinity** plugin in your Grafana, add an Infinity data source, import `grafana/dashboards/bmw-dashboard.json`, and set **API address** to where the app runs, such as `http://192.168.0.10:8898`.
 
 ## If something looks wrong
 
@@ -86,7 +91,7 @@ pytest
 
 They run against a pretend BMW sign-in server and message broker.
 
-GitHub Actions runs them on every push and pull request, then builds the Docker image and checks that it starts with demo data. It also runs the finished app against a mock BMW (`tests/mock_bmw.py`): sign-in, live data, renewing the sign-in, and a restart. To run it by hand: **Actions > Test > Run workflow**.
+GitHub Actions runs them on every push and pull request, then builds the Docker image and checks that it starts with demo data. It also runs the finished app against a mock BMW (`tests/mock_bmw.py`): sign-in, live data, renewing the sign-in, and a restart. Then it opens the Grafana dashboard in a browser and checks the values on it. To run it by hand: **Actions > Test > Run workflow**.
 
 **Actions > BMW reachable > Run workflow** checks that BMW's real servers respond. It uses no account, so it can't show whether your own sign-in or car works.
 

@@ -243,8 +243,10 @@ def test_bad_and_old_messages(auth):
 
 
 def test_dashboard_uses_fields_we_serve():
-    served = app.demo_store().snapshot()["vehicles"][0]
-    panels = json.loads((ROOT / "bmw-dashboard.json").read_text())["panels"]
+    snapshot = app.demo_store().snapshot()
+    panels = json.loads((ROOT / "grafana/dashboards/bmw-dashboard.json").read_text())["panels"]
     for panel in panels:
-        for column in panel["targets"][0]["columns"]:
+        target = panel["targets"][0]
+        served = snapshot["vehicles"][0] if target["root_selector"] == "vehicles" else snapshot
+        for column in target["columns"]:
             assert served[column["selector"]] is not None

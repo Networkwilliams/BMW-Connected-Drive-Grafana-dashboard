@@ -10,7 +10,7 @@
   "version": 1,
   "id": null,
   "editable": true,
-  "refresh": "5m",
+  "refresh": "1m",
   "time": {
     "from": "now-6h",
     "to": "now"
@@ -33,10 +33,10 @@
         "name": "api_url",
         "label": "API address",
         "type": "textbox",
-        "query": "http://localhost:8898",
+        "query": "http://bmw:8898",
         "current": {
-          "text": "http://localhost:8898",
-          "value": "http://localhost:8898"
+          "text": "http://bmw:8898",
+          "value": "http://bmw:8898"
         }
       }
     ]
@@ -650,7 +650,7 @@
       },
       "gridPos": {
         "h": 6,
-        "w": 24,
+        "w": 18,
         "x": 0,
         "y": 12
       },
@@ -718,6 +718,122 @@
           ]
         }
       ]
+    },
+    {
+      "id": 9,
+      "type": "stat",
+      "title": "BMW Connection",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 6,
+        "x": 18,
+        "y": 12
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "noValue": "App not running",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "connected": {
+                  "text": "Connected",
+                  "color": "green",
+                  "index": 0
+                },
+                "demo": {
+                  "text": "Demo data",
+                  "color": "blue",
+                  "index": 1
+                },
+                "starting": {
+                  "text": "Starting",
+                  "color": "orange",
+                  "index": 2
+                },
+                "login_required": {
+                  "text": "Sign-in needed",
+                  "color": "red",
+                  "index": 3
+                },
+                "rejected": {
+                  "text": "Refused by BMW",
+                  "color": "red",
+                  "index": 4
+                },
+                "dropped": {
+                  "text": "Reconnecting",
+                  "color": "orange",
+                  "index": 5
+                },
+                "disconnected": {
+                  "text": "Disconnected",
+                  "color": "red",
+                  "index": 6
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${datasource}"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "${api_url}/",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "filters": [],
+          "columns": [
+            {
+              "selector": "status",
+              "text": "BMW Connection",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/"
+        },
+        "textMode": "value"
+      }
     }
   ]
 }

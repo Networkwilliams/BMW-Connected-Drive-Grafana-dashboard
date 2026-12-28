@@ -1,0 +1,10 @@
+apiVersion: 1
+datasources:
+  - name: BMW CarData
+    uid: bmw-cardata
+    type: yesoreyeram-infinity-datasource
+    access: proxy
+    isDefault: true
+    jsonData:
+      allowedHosts:
+        - http://bmw:8898

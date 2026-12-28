@@ -51,19 +51,40 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      COMPOSE_FILE: tests/docker-compose.mock.yml
+      COMPOSE_FILE: docker-compose.yml:tests/docker-compose.mock.yml
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Start the app and the mock BMW
-        run: docker compose up -d --build
+        run: |
+          cp .env.example .env
+          docker compose up -d --build
       - name: Check sign-in, live data and token renewal
         run: python3 tests/check_mock.py
       - name: Check it reconnects after a restart without signing in again
         run: |
           docker compose restart bmw
           python3 tests/check_mock.py restarted
+      - name: Install a browser
+        run: |
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install -q playwright
+          /tmp/venv/bin/playwright install --with-deps chromium
+      - name: Check the Grafana dashboard
+        run: /tmp/venv/bin/python tests/check_grafana.py full
+      - name: Check the dashboard before the car has sent anything
+        run: |
+          docker compose stop mock
+          docker compose exec bmw rm -f /data/vehicles.json
+          docker compose restart --no-deps bmw
+          /tmp/venv/bin/python tests/check_grafana.py empty
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dashboard
+          path: dashboard-*.png
+          if-no-files-found: ignore
       - name: Show the logs
         if: always()
         run: docker compose logs --tail 60

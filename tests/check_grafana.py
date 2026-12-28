@@ -1,0 +1,44 @@
+"""Open the dashboard in a real browser and check what it shows.
+
+Usage: check_grafana.py full|empty
+"""
+import sys
+import time
+import urllib.request
+
+from playwright.sync_api import sync_playwright
+
+URL = "http://localhost:3000"
+EXPECT = {
+    "full": ["55%", "290 mi", "20000 mi", "Locked", "All closed", "12.6 V", "Connected", "WBAMOCK0000000001"],
+    "empty": ["Waiting for car"],
+}
+
+
+def main():
+    state = sys.argv[1]
+    for _ in range(90):  # the plugin is downloaded on first start
+        try:
+            urllib.request.urlopen(f"{URL}/api/health", timeout=3)
+            break
+        except OSError:
+            time.sleep(2)
+    with sync_playwright() as p:
+        page = p.chromium.launch().new_page(viewport={"width": 1400, "height": 900})
+        text, missing, errors = "", EXPECT[state], 0
+        for _ in range(6):
+            page.goto(f"{URL}/d/bmw-connected-drive?kiosk")
+            page.wait_for_timeout(8000)
+            text = page.inner_text("body").replace(",", "").replace("\xa0", " ")
+            flat = " ".join(text.split())
+            missing = [t for t in EXPECT[state] if t not in flat and t.replace(" ", "") not in flat.replace(" ", "")]
+            errors = page.locator('[data-testid*="Panel status error"]').count()
+            if not missing and not errors:
+                break
+        page.screenshot(path=f"dashboard-{state}.png")
+    if missing or errors:
+        sys.exit(f"FAIL missing: {missing}, panels with errors: {errors}\nPage text:\n{text}")
+    print(f"PASS dashboard shows the {state} state correctly")
+
+
+main()

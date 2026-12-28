@@ -1,4 +1,5 @@
-# The real app image, pointed at a pretend BMW. See the README.
+# Added on top of docker-compose.yml: points the real app at a pretend BMW.
+# Paths are relative to the main folder.
 services:
   mock:
     image: python:3.13
@@ -7,7 +8,7 @@ services:
     environment:
       MOCK_HOST: mock
     volumes:
-      - .:/tests:ro
+      - ./tests:/tests:ro
       - certs:/certs
     ports:
       - "8080:8080"
@@ -17,7 +18,6 @@ services:
       retries: 60
 
   bmw:
-    build: ..
     depends_on:
       mock:
         condition: service_healthy
@@ -28,8 +28,10 @@ services:
       SSL_CERT_FILE: /certs/cert.pem
     volumes:
       - certs:/certs:ro
-    ports:
-      - "8898:8898"
+
+  grafana:
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
 
 volumes:
   certs:

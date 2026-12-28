@@ -8,5 +8,23 @@ services:
       - bmw-data:/data
     restart: unless-stopped
 
+  grafana:
+    image: grafana/grafana:13.4.1
+    depends_on:
+      - bmw
+    environment:
+      GF_PLUGINS_PREINSTALL_SYNC: yesoreyeram-infinity-datasource
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports:
+      # Only this computer can open Grafana, unless GRAFANA_BIND is changed in .env
+      - "${GRAFANA_BIND:-127.0.0.1}:${GRAFANA_PORT:-3000}:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/etc/grafana/dashboards:ro
+    restart: unless-stopped
+
 volumes:
   bmw-data:
+  grafana-data:
