@@ -1,11 +1,11 @@
 # BMW CarData Grafana Dashboard
 
-Shows fuel, range, mileage, locks, doors and 12V battery for your BMW in Grafana, using BMW's official [CarData](https://bmw-cardata.bmwgroup.com/customer/public/home) service.
+Shows fuel, range, mileage, locks, windows, tyres, servicing, warnings and batteries for your BMW in Grafana, with history graphs, using BMW's official [CarData](https://bmw-cardata.bmwgroup.com/customer/public/home) service.
 
 **Your BMW password is never needed or stored.** You sign in on BMW's own website and approve this app there.
 
 ```
-Car -> BMW CarData stream -> bmw_cardata.py (port 8898) -> Grafana
+Car -> BMW CarData (live stream + hourly requests) -> bmw_cardata.py (port 8898) -> Grafana
 ```
 
 ## 1. Set up CarData with BMW
@@ -15,22 +15,32 @@ You must be the main user of the car in your BMW account.
 1. Sign in at [bmw.co.uk](https://www.bmw.co.uk), open your vehicle overview and choose **BMW CarData**.
 2. Create a CarData client and copy the **client ID**.
 3. Switch on both **CarData API** and **CarData Stream**. If one gives an error, wait 30 seconds, reload the page and try again.
-4. In the stream's data selection, tick these fields and save:
+4. Optional, for faster updates: under **CarData Streaming**, click **Configure data stream**, load the full list, tick the fields below and save.
 
-| Field | Used for |
-|---|---|
-| `vehicle.vehicle.travelledDistance` | Odometer |
-| `vehicle.drivetrain.fuelSystem.level` | Fuel % |
-| `vehicle.drivetrain.fuelSystem.remainingFuel` | Fuel in litres |
-| `vehicle.drivetrain.fuelSystem.remainingFuelRange` | Range |
-| `vehicle.cabin.door.lock.status` | Locks |
-| `vehicle.cabin.door.row1.driver.isOpen` | Doors |
-| `vehicle.cabin.door.row1.passenger.isOpen` | Doors |
-| `vehicle.cabin.door.row2.driver.isOpen` | Doors |
-| `vehicle.cabin.door.row2.passenger.isOpen` | Doors |
-| `vehicle.body.trunk.isOpen` | Boot |
-| `vehicle.body.hood.isOpen` | Bonnet |
-| `vehicle.electricalSystem.battery.voltage` | 12V battery |
+```
+vehicle.vehicle.travelledDistance
+vehicle.isMoving
+vehicle.drivetrain.fuelSystem.level
+vehicle.drivetrain.fuelSystem.remainingFuel
+vehicle.drivetrain.lastRemainingRange
+vehicle.drivetrain.internalCombustionEngine.engine.ect
+vehicle.electricalSystem.battery.voltage
+vehicle.electricalSystem.battery.stateOfCharge
+vehicle.cabin.door.lock.status
+vehicle.cabin.door.row1.driver.isOpen
+vehicle.cabin.door.row1.passenger.isOpen
+vehicle.cabin.door.row2.driver.isOpen
+vehicle.cabin.door.row2.passenger.isOpen
+vehicle.body.trunk.isOpen
+vehicle.body.hood.isOpen
+vehicle.cabin.window.row1.driver.status
+vehicle.cabin.window.row1.passenger.status
+vehicle.cabin.window.row2.driver.status
+vehicle.cabin.window.row2.passenger.status
+vehicle.cabin.sunroof.status
+```
+
+The app also asks BMW for the last known values when it starts and every hour, so the dashboard fills in even without this step. Tyres, servicing and warnings come this way.
 
 ## 2. Run it
 
@@ -44,7 +54,7 @@ The first time, the log shows a BMW link. Open it within a few minutes, enter yo
 
 The sign-in is remembered, so you only do this again if the app is off for more than about two weeks.
 
-Check it at `http://localhost:8898`. **Values stay empty until the car next sends data**, so lock and unlock it or take a short drive.
+Check it at `http://localhost:8898`. It asks BMW for the last known values within a minute or so of signing in. Your car may not support every field, and those panels stay empty.
 
 To try it without a car: `docker compose run --rm -p 8898:8898 bmw demo`
 
@@ -72,9 +82,16 @@ If port 3000 is taken, set `GRAFANA_PORT` in `.env`. To open Grafana from other 
 
 - **Mileage or range is wrong by about 1.6 times:** BMW often leaves out the unit. Change `RAW_DISTANCE_UNIT` in `.env` between `mi` and `km`.
 - **Fuel % is empty but litres are not:** set `TANK_LITRES` in `.env`.
+- **BMW Requests shows an error:** run `docker compose logs bmw`. BMW allows 50 requests a day, and the app stops at 45. A failed request is not repeated until it is next due.
+- **Servicing "Distance left"** is shown exactly as BMW sends it, without a unit.
+- **Tyre status** says Low when a tyre is more than 3 psi under BMW's target. Treat the car's own warning as the final word.
 - **A field never appears:** `http://localhost:8898/fields` lists what your car has sent.
 
 After changing `.env`, run `docker compose up -d`.
+
+## How it uses your BMW account
+
+It creates two "containers" in CarData, named `Home dashboard` and `Home dashboard service`. These are just lists of the fields to request. History is kept on your computer in the `bmw-data` volume, and is served at `/history`.
 
 ## Security
 

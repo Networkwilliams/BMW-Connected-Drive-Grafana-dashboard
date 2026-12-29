@@ -7,6 +7,7 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -243,10 +244,74 @@ def test_bad_and_old_messages(auth):
 
 
 def test_dashboard_uses_fields_we_serve():
-    snapshot = app.demo_store().snapshot()
+    store = app.demo_store()
+    snapshot = store.snapshot()
     panels = json.loads((ROOT / "grafana/dashboards/bmw-dashboard.json").read_text())["panels"]
     for panel in panels:
         target = panel["targets"][0]
-        served = snapshot["vehicles"][0] if target["root_selector"] == "vehicles" else snapshot
+        root = target["root_selector"]
+        if target["url"].endswith("/history"):
+            served = store.history[0]
+        else:
+            served = snapshot[root][0] if root else snapshot
         for column in target["columns"]:
-            assert served[column["selector"]] is not None
+            assert served[column["selector"]] is not None, column
+
+
+def test_tyres_and_services():
+    prefix = app.WHEELS["Rear right"]
+    raw = {prefix + "pressure": {"value": "200"}, prefix + "pressureTarget": {"value": "250"}}
+    assert app.tyres(raw) == [{"wheel": "Rear right", "psi": 29.0, "target_psi": 36.3,
+                               "celsius": None, "status": "Low"}]
+    assert app.services({"vehicle.status.conditionBasedServices": {"value": "not json"}}) == []
+
+
+def test_warnings():
+    assert app.warnings({}) is None
+    assert app.warnings({"value": "[]"}) == "None"
+    assert app.warnings({"value": '[{"title": "Washer fluid low"}, {"odd": 1}]'}) == (
+        "Washer fluid low, Unknown warning")
+
+
+def test_empty_values_do_not_replace_good_ones(auth):
+    store = app.Store()
+    key = "vehicle.vehicle.travelledDistance"
+    store.merge(VIN, {key: {"value": "5", "unit": "miles", "timestamp": "2026-01-01T00:00:00Z"}})
+    store.merge(VIN, {key: {"value": None, "unit": None, "timestamp": None}})
+    assert store.snapshot()["vehicles"][0]["mileage"] == 5
+
+
+def test_history_only_grows_when_something_changes(auth):
+    store = app.Store()
+    key = "vehicle.vehicle.travelledDistance"
+    for value, stamp in ((5, "10:00"), (5, "11:00"), (6, "12:00"), (7, "12:02")):
+        store.merge(VIN, {key: {"value": value, "timestamp": f"2026-01-01T{stamp}:00Z"}})
+    assert [(h["time"][11:16], h["mileage"]) for h in store.history] == [("10:00", 5), ("12:00", 7)]
+    assert app.Store().history == store.history
+
+
+def test_api_errors_are_not_retried_at_once(auth, monkeypatch):
+    app.store_tokens({"refresh_token": "r", "access_token": "a", "expires_in": 3600})
+    calls = []
+
+    def refuse(request, timeout):
+        calls.append(request.full_url)
+        raise urllib.error.HTTPError(request.full_url, 403, "no", {}, None)
+
+    monkeypatch.setattr(app.urllib.request, "urlopen", refuse)
+    store = app.Store()
+    store.api["vins"] = [VIN]
+    app.poll_once(store)
+    count = len(calls)
+    app.poll_once(store)
+    assert store.api_status == "error"
+    assert len(calls) == count
+
+
+def test_daily_limit(auth, monkeypatch):
+    app.store_tokens({"refresh_token": "r", "access_token": "a", "expires_in": 3600})
+    store = app.Store()
+    store.api["calls"] = [time.time()] * app.API_DAILY_LIMIT
+    monkeypatch.setattr(app.urllib.request, "urlopen", lambda *a, **k: pytest.fail("asked BMW anyway"))
+    with pytest.raises(app.ApiError):
+        app.api_call(store, "GET", "/x")

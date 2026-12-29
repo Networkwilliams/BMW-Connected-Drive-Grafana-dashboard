@@ -24,6 +24,7 @@ services:
     environment:
       BMW_CLIENT_ID: mock-client
       BMW_AUTH_URL: http://mock:8080
+      BMW_API_URL: http://mock:8080
       BMW_MQTT_HOST: mock
       SSL_CERT_FILE: /certs/cert.pem
     volumes:

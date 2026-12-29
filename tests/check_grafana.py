@@ -10,7 +10,8 @@ from playwright.sync_api import sync_playwright
 
 URL = "http://localhost:3000"
 EXPECT = {
-    "full": ["55%", "290 mi", "20000 mi", "Locked", "All closed", "12.6 V", "Connected", "WBAMOCK0000000001"],
+    "full": ["55%", "290 mi", "20000 mi", "Locked", "All closed", "12.6 V", "88%", "Parked", "Armed", "36 psi",
+             "Low", "Brake fluid", "OVERDUE", "Mock M340i", "110 mi", "Working", "Connected", "WBAMOCK0000000001"],
     "empty": ["Waiting for car"],
 }
 
@@ -24,7 +25,7 @@ def main():
         except OSError:
             time.sleep(2)
     with sync_playwright() as p:
-        page = p.chromium.launch().new_page(viewport={"width": 1400, "height": 900})
+        page = p.chromium.launch().new_page(viewport={"width": 1400, "height": 2000})
         text, missing, errors = "", EXPECT[state], 0
         for _ in range(6):
             page.goto(f"{URL}/d/bmw-connected-drive?kiosk")

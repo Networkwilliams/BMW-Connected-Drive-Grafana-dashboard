@@ -76,7 +76,7 @@ jobs:
       - name: Check the dashboard before the car has sent anything
         run: |
           docker compose stop mock
-          docker compose exec bmw rm -f /data/vehicles.json
+          docker compose exec bmw rm -f /data/vehicles.json /data/history.json
           docker compose restart --no-deps bmw
           /tmp/venv/bin/python tests/check_grafana.py empty
       - uses: actions/upload-artifact@v4
