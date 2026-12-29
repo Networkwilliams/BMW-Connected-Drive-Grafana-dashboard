@@ -331,4 +331,4 @@ def test_car_picture_puts_the_driver_on_the_right_side(monkeypatch):
 def test_daily_miles():
     rows = [("2026-01-01T09:00:00Z", 100), ("2026-01-01T18:00:00Z", 130), ("2026-01-03T09:00:00Z", 150)]
     assert app.daily_miles([{"vin": VIN, "time": t, "mileage": m} for t, m in rows]) == [
-        {"time": "2026-01-01T12:00:00Z", "miles": 30}, {"time": "2026-01-03T12:00:00Z", "miles": 20}]
+        {"time": "2026-01-01T00:00:00Z", "miles": 30}, {"time": "2026-01-03T00:00:00Z", "miles": 20}]

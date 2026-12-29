@@ -16,6 +16,19 @@ EXPECT = {
     "demo": ["67%", "290 mi", "12345 mi", "Locked", "Demo data", "84"],
 }
 
+# True if the car drawing is on the page and the browser can draw it
+FIND_PICTURE = """async () => {
+  for (const e of document.querySelectorAll('div')) {
+    const found = getComputedStyle(e).backgroundImage.match(/^url\\("(data:image\\/svg.*)"\\)$/);
+    if (found && e.clientHeight > 300) {
+      const image = new Image();
+      image.src = found[1].replace(/\\\\"/g, '"');
+      try { await image.decode(); return image.naturalWidth > 0; } catch { return false; }
+    }
+  }
+  return false;
+}"""
+
 
 def main():
     state = sys.argv[1]
@@ -28,8 +41,6 @@ def main():
     with sync_playwright() as p:
         page = p.chromium.launch().new_page(viewport={"width": 1400, "height": 2100})
         text, missing, errors, picture = "", EXPECT[state], 0, False
-        loaded = []
-        page.on("response", lambda r: loaded.append(r.url) if r.ok and r.url.endswith("/car.svg") else None)
         for _ in range(6):
             page.goto(f"{URL}/d/bmw-connected-drive?kiosk")
             page.wait_for_timeout(8000)
@@ -37,7 +48,7 @@ def main():
             flat = " ".join(text.split())
             missing = [t for t in EXPECT[state] if t not in flat and t.replace(" ", "") not in flat.replace(" ", "")]
             errors = page.locator('[data-testid*="Panel status error"]').count()
-            picture = bool(loaded)
+            picture = page.evaluate(FIND_PICTURE)
             if not missing and not errors and picture:
                 break
         page.screenshot(path=f"dashboard-{state}.png")

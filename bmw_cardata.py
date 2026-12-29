@@ -333,7 +333,7 @@ def daily_miles(history):
         if "mileage" not in row:
             continue
         before = last.get(row["vin"], row["mileage"])
-        day = row["time"][:10] + "T12:00:00Z"
+        day = row["time"][:10] + "T00:00:00Z"
         days[day] = days.get(day, 0) + max(0, row["mileage"] - before)
         last[row["vin"]] = row["mileage"]
     return [{"time": day, "miles": total} for day, total in sorted(days.items())]
