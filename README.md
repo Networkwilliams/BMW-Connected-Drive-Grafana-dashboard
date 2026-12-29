@@ -2,13 +2,31 @@
 
 Shows fuel, range, mileage, locks, windows, tyres, servicing, warnings and batteries for your BMW in Grafana, with history graphs, using BMW's official [CarData](https://bmw-cardata.bmwgroup.com/customer/public/home) service.
 
-![The dashboard, showing made-up demo data](docs/dashboard.jpg)
+![Car picture, dials and status tiles](docs/overview.jpg)
 
 **Your BMW password is never needed or stored.** You sign in on BMW's own website and approve this app there.
 
 ```
 Car -> BMW CarData (live stream + hourly requests) -> bmw_cardata.py (port 8898) -> Grafana
 ```
+
+## Screenshots
+
+All of these show made-up data.
+
+**Fuel, mileage, tyres and battery over time**
+
+![Graphs of fuel, daily miles, tyre pressures, mileage and battery voltage](docs/graphs.jpg)
+
+**A low tyre and an overdue service**
+
+![Car picture with the rear right tyre in red, beside the tyre and servicing tables](docs/tyre-warning.jpg)
+
+**Service, connection and vehicle details**
+
+![Next service, tyre check, last update and BMW connection status](docs/status.jpg)
+
+[See the whole dashboard on one page](docs/dashboard.jpg)
 
 ## 1. Set up CarData with BMW
 
