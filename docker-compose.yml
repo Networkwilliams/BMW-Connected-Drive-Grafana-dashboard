@@ -23,6 +23,7 @@ services:
       - grafana-data:/var/lib/grafana
       - ./grafana/provisioning:/etc/grafana/provisioning:ro
       - ./grafana/dashboards:/etc/grafana/dashboards:ro
+      - ./grafana/img:/usr/share/grafana/public/img/bmw:ro
     restart: unless-stopped
 
 volumes:

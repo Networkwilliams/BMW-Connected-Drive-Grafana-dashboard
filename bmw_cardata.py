@@ -33,6 +33,8 @@ CLIENT_ID = os.environ.get("BMW_CLIENT_ID", "").strip()
 PORT = int(os.environ.get("PORT", "8898"))
 CAR_NAME = os.environ.get("CAR_NAME", "BMW")
 TANK_LITRES = float(os.environ.get("TANK_LITRES") or 0)
+# Which side the driver sits, so doors light up on the right side of the picture
+DRIVER_LEFT = os.environ.get("DRIVER_SIDE", "right").lower() == "left"
 SHOW_LOCATION = os.environ.get("SHOW_LOCATION", "false").lower() == "true"
 # BMW often sends distances without a unit. This says what to assume then.
 RAW_DISTANCE_UNIT = os.environ.get("RAW_DISTANCE_UNIT", "mi").lower()
@@ -300,6 +302,43 @@ def tyres(raw):
     return rows
 
 
+def graphic(raw):
+    """Text for every part of the car picture, so a missing value shows as unknown."""
+    def opening(key):
+        value = str((raw.get(key) or {}).get("value")).upper()
+        return ("Open" if value in ("OPEN", "TRUE", "INTERMEDIATE")
+                else "Closed" if value in ("CLOSED", "FALSE") else "Unknown")
+
+    part = {"bonnet": opening("vehicle.body.hood.isOpen"), "boot": opening("vehicle.body.trunk.isOpen"),
+            "lock": (raw.get("vehicle.cabin.door.lock.status") or {}).get("value") or "Unknown"}
+    sides = {"left": "driver", "right": "passenger"}
+    if not DRIVER_LEFT:
+        sides = {"left": "passenger", "right": "driver"}
+    for row, end in (("row1", "front"), ("row2", "rear")):
+        for side, seat in sides.items():
+            part[f"{end}_{side}_door"] = opening(f"vehicle.cabin.door.{row}.{seat}.isOpen")
+            part[f"{end}_{side}_window"] = opening(f"vehicle.cabin.window.{row}.{seat}.status")
+    known = {t["wheel"]: t for t in tyres(raw)}
+    for wheel in WHEELS:
+        name, tyre = wheel.lower().replace(" ", "_"), known.get(wheel)
+        part[name + "_tyre"] = f"{tyre['psi']:.0f} psi" if tyre else "-"
+        part[name + "_status"] = (tyre and tyre["status"]) or "Unknown"
+    return part
+
+
+def daily_miles(history):
+    """Miles driven each day, worked out from the mileage history."""
+    days, last = {}, {}
+    for row in history:
+        if "mileage" not in row:
+            continue
+        before = last.get(row["vin"], row["mileage"])
+        day = row["time"][:10] + "T12:00:00Z"
+        days[day] = days.get(day, 0) + max(0, row["mileage"] - before)
+        last[row["vin"]] = row["mileage"]
+    return [{"time": day, "miles": total} for day, total in sorted(days.items())]
+
+
 def summarise(vin, raw):
     """Turn BMW's raw fields into the flat record the dashboard reads."""
     def item(name):
@@ -431,6 +470,7 @@ class Store:
                 "api_status": self.api_status,
                 "vehicles": [{**summarise(vin, raw), **self.api.get("details", {}).get(vin, {})}
                              for vin, raw in self.cars.items()],
+                "graphic": [graphic(raw) for raw in self.cars.values()] or [graphic({})],
                 "tyres": [row for raw in self.cars.values() for row in tyres(raw)],
                 "services": [row for raw in self.cars.values() for row in services(raw)],
                 "timestamp": time.time(),
@@ -666,6 +706,9 @@ def make_server(store, port=PORT):
             elif path == "/history":
                 with store.lock:
                     body = list(store.history)
+            elif path == "/daily":
+                with store.lock:
+                    body = daily_miles(store.history)
             else:
                 self.send_error(404)
                 return
@@ -716,6 +759,21 @@ def demo_store():
     store.handle(json.dumps({"vin": "DEMO0000000000000", "data": {
         key: {"value": value, "unit": unit, "timestamp": now}
         for key, (value, unit) in values.items()}}))
+    # A made-up month, so the graphs have something to show
+    today, latest = store.history[-1]["seconds"], store.history[-1]
+    trips = [18, 0, 24, 31, 6, 0, 52, 14, 22, 0, 19, 27, 88, 9]
+    miles_left, fuel, past = latest["mileage"], latest["fuel_percent"], []
+    for age in range(1, 31):
+        miles_left -= trips[age % 14]
+        fuel = fuel + trips[age % 14] / 4
+        fuel = fuel - 75 if fuel > 98 else fuel
+        when = today - age * 86400
+        past.append({**latest, "seconds": when, "mileage": miles_left, "fuel_percent": round(fuel),
+                     "time": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(when)),
+                     "battery_voltage": round(12.4 + (age * 7 % 5) / 10, 1),
+                     **{k: round(v - (age * (i + 3) % 7) / 5, 1)
+                        for i, (k, v) in enumerate(latest.items()) if k.endswith("_psi")}})
+    store.history = past[::-1] + store.history
     store.status = store.api_status = "demo"
     return store
 

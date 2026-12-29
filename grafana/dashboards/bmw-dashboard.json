@@ -43,18 +43,937 @@
   },
   "panels": [
     {
+      "type": "canvas",
+      "title": "Your Car",
+      "description": "Green is closed or OK, orange is open, red is unlocked or a low tyre, grey is not known. Side bars are doors, with windows inside them.",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${datasource}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "Open": {
+                  "text": "Open",
+                  "color": "#FF9830",
+                  "index": 0
+                },
+                "Closed": {
+                  "text": "Closed",
+                  "color": "#73BF69",
+                  "index": 1
+                },
+                "OK": {
+                  "text": "OK",
+                  "color": "#73BF69",
+                  "index": 2
+                },
+                "Low": {
+                  "text": "Low",
+                  "color": "#F2495C",
+                  "index": 3
+                },
+                "Unknown": {
+                  "text": "Unknown",
+                  "color": "#5b6470",
+                  "index": 4
+                },
+                "SECURED": {
+                  "text": "Locked",
+                  "color": "#73BF69",
+                  "index": 5
+                },
+                "LOCKED": {
+                  "text": "Locked",
+                  "color": "#73BF69",
+                  "index": 6
+                },
+                "UNLOCKED": {
+                  "text": "Unlocked",
+                  "color": "#F2495C",
+                  "index": 7
+                },
+                "SELECTIVE-LOCKED": {
+                  "text": "Part locked",
+                  "color": "#FF9830",
+                  "index": 8
+                },
+                "SELECTIVELOCKED": {
+                  "text": "Part locked",
+                  "color": "#FF9830",
+                  "index": 9
+                }
+              }
+            }
+          ],
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#5b6470",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${datasource}"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "${api_url}/",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "graphic",
+          "filters": [],
+          "columns": [
+            {
+              "selector": "bonnet",
+              "text": "Bonnet",
+              "type": "string"
+            },
+            {
+              "selector": "boot",
+              "text": "Boot",
+              "type": "string"
+            },
+            {
+              "selector": "lock",
+              "text": "Lock",
+              "type": "string"
+            },
+            {
+              "selector": "front_left_door",
+              "text": "Front Left door",
+              "type": "string"
+            },
+            {
+              "selector": "front_left_window",
+              "text": "Front Left window",
+              "type": "string"
+            },
+            {
+              "selector": "front_left_tyre",
+              "text": "Front Left tyre",
+              "type": "string"
+            },
+            {
+              "selector": "front_left_status",
+              "text": "Front Left status",
+              "type": "string"
+            },
+            {
+              "selector": "front_right_door",
+              "text": "Front Right door",
+              "type": "string"
+            },
+            {
+              "selector": "front_right_window",
+              "text": "Front Right window",
+              "type": "string"
+            },
+            {
+              "selector": "front_right_tyre",
+              "text": "Front Right tyre",
+              "type": "string"
+            },
+            {
+              "selector": "front_right_status",
+              "text": "Front Right status",
+              "type": "string"
+            },
+            {
+              "selector": "rear_left_door",
+              "text": "Rear Left door",
+              "type": "string"
+            },
+            {
+              "selector": "rear_left_window",
+              "text": "Rear Left window",
+              "type": "string"
+            },
+            {
+              "selector": "rear_left_tyre",
+              "text": "Rear Left tyre",
+              "type": "string"
+            },
+            {
+              "selector": "rear_left_status",
+              "text": "Rear Left status",
+              "type": "string"
+            },
+            {
+              "selector": "rear_right_door",
+              "text": "Rear Right door",
+              "type": "string"
+            },
+            {
+              "selector": "rear_right_window",
+              "text": "Rear Right window",
+              "type": "string"
+            },
+            {
+              "selector": "rear_right_tyre",
+              "text": "Rear Right tyre",
+              "type": "string"
+            },
+            {
+              "selector": "rear_right_status",
+              "text": "Rear Right status",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "inlineEditing": false,
+        "showAdvancedTypes": true,
+        "panZoom": false,
+        "zoomToContent": false,
+        "tooltip": {
+          "mode": "none"
+        },
+        "root": {
+          "name": "Car",
+          "type": "frame",
+          "background": {
+            "color": {
+              "fixed": "transparent"
+            }
+          },
+          "border": {
+            "color": {
+              "fixed": "transparent"
+            }
+          },
+          "placement": {
+            "top": 0,
+            "left": 0,
+            "width": 100,
+            "height": 100
+          },
+          "elements": [
+            {
+              "name": "Car",
+              "type": "rectangle",
+              "constraint": {
+                "horizontal": "center",
+                "vertical": "center"
+              },
+              "placement": {
+                "left": 0.0,
+                "top": 0.0,
+                "width": 220,
+                "height": 460,
+                "rotation": 0
+              },
+              "background": {
+                "color": {
+                  "fixed": "transparent"
+                },
+                "image": {
+                  "mode": "fixed",
+                  "fixed": "img/bmw/car.svg"
+                },
+                "size": "contain"
+              },
+              "border": {
+                "color": {
+                  "fixed": "transparent"
+                },
+                "width": 0,
+                "radius": 0
+              },
+              "connections": [],
+              "links": [],
+              "config": {
+                "align": "center",
+                "valign": "middle",
+                "size": 16,
+                "color": {
+                  "fixed": "#ffffff"
+                },
+                "text": {
+                  "mode": "fixed",
+                  "fixed": ""
+                }
+              }
+            },
+            {
+              "name": "Front Left door",
+              "type": "rectangle",
+              "constraint": {
+                "horizontal": "center",
+                "vertical": "center"
+              },
+              "placement": {
+                "left": 91.0,
+                "top": 25.0,
+                "width": 9,
+                "height": 84,
+                "rotation": 0
+              },
+              "background": {
+                "color": {
+                  "field": "Front Left door",
+                  "fixed": "#5b6470"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "transparent"
+                },
+                "width": 0,
+                "radius": 4
+              },
+              "connections": [],
+              "links": [],
+              "config": {
+                "align": "center",
+                "valign": "middle",
+                "size": 16,
+                "color": {
+                  "fixed": "#ffffff"
+                },
+                "text": {
+                  "mode": "fixed",
+                  "fixed": ""
+                }
+              }
+            },
+            {
+              "name": "Front Left window",
+              "type": "rectangle",
+              "constraint": {
+                "horizontal": "center",
+                "vertical": "center"
+              },
+              "placement": {
+                "left": 63.0,
+                "top": 19.0,
+                "width": 5,
+                "height": 62,
+                "rotation": 0
+              },
+              "background": {
+                "color": {
+                  "field": "Front Left window",
+                  "fixed": "#5b6470"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "transparent"
+                },
+                "width": 0,
+                "radius": 2
+              },
+              "connections": [],
+              "links": [],
+              "config": {
+                "align": "center",
+                "valign": "middle",
+                "size": 16,
+                "color": {
+                  "fixed": "#ffffff"
+                },
+                "text": {
+                  "mode": "fixed",
+                  "fixed": ""
+                }
+              }
+            },
+            {
+              "name": "Front Left tyre",
+              "type": "metric-value",
+              "constraint": {
+                "horizontal": "center",
+                "vertical": "center"
+              },
+              "placement": {
+                "left": 144.0,
+                "top": 127.0,
+                "width": 78,
+                "height": 30,
+                "rotation": 0
+              },
+              "background": {
+                "color": {
+                  "field": "Front Left status",
+                  "fixed": "#5b6470"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "transparent"
+                },
+                "width": 0,
+                "radius": 8
+              },
+              "connections": [],
+              "links": [],
+              "config": {
+                "align": "center",
+                "valign": "middle",
+                "size": 17,
+                "color": {
+                  "fixed": "#0b0e13"
+                },
+                "text": {
+                  "mode": "field",
+                  "field": "Front Left tyre",
+                  "fixed": ""
+                }
+              }
+            },
+            {
+              "name": "Rear Left door",
+              "type": "rectangle",
+              "constraint": {
+                "horizontal": "center",
+                "vertical": "center"
+              },
+              "placement": {
+                "left": 91.0,
+                "top": -70.0,
+                "width": 9,
+                "height": 84,
+                "rotation": 0
+              },
+              "background": {
+                "color": {
+                  "field": "Rear Left door",
+                  "fixed": "#5b6470"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "transparent"
+                },
+                "width": 0,
+                "radius": 4
+              },
+              "connections": [],
+              "links": [],
+              "config": {
+                "align": "center",
+                "valign": "middle",
+                "size": 16,
+                "color": {
+                  "fixed": "#ffffff"
+                },
+                "text": {
+                  "mode": "fixed",
+                  "fixed": ""
+                }
+              }
+            },
+            {
+              "name": "Rear Left window",
+              "type": "rectangle",
+              "constraint": {
+                "horizontal": "center",
+                "vertical": "center"
+              },
+              "placement": {
+                "left": 63.0,
+                "top": -62.0,
+                "width": 5,
+                "height": 62,
+                "rotation": 0
+              },
+              "background": {
+                "color": {
+                  "field": "Rear Left window",
+                  "fixed": "#5b6470"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "transparent"
+                },
+                "width": 0,
+                "radius": 2
+              },
+              "connections": [],
+              "links": [],
+              "config": {
+                "align": "center",
+                "valign": "middle",
+                "size": 16,
+                "color": {
+                  "fixed": "#ffffff"
+                },
+                "text": {
+                  "mode": "fixed",
+                  "fixed": ""
+                }
+              }
+            },
+            {
+              "name": "Rear Left tyre",
+              "type": "metric-value",
+              "constraint": {
+                "horizontal": "center",
+                "vertical": "center"
+              },
+              "placement": {
+                "left": 144.0,
+                "top": -125.0,
+                "width": 78,
+                "height": 30,
+                "rotation": 0
+              },
+              "background": {
+                "color": {
+                  "field": "Rear Left status",
+                  "fixed": "#5b6470"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "transparent"
+                },
+                "width": 0,
+                "radius": 8
+              },
+              "connections": [],
+              "links": [],
+              "config": {
+                "align": "center",
+                "valign": "middle",
+                "size": 17,
+                "color": {
+                  "fixed": "#0b0e13"
+                },
+                "text": {
+                  "mode": "field",
+                  "field": "Rear Left tyre",
+                  "fixed": ""
+                }
+              }
+            },
+            {
+              "name": "Front Right door",
+              "type": "rectangle",
+              "constraint": {
+                "horizontal": "center",
+                "vertical": "center"
+              },
+              "placement": {
+                "left": -91.0,
+                "top": 25.0,
+                "width": 9,
+                "height": 84,
+                "rotation": 0
+              },
+              "background": {
+                "color": {
+                  "field": "Front Right door",
+                  "fixed": "#5b6470"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "transparent"
+                },
+                "width": 0,
+                "radius": 4
+              },
+              "connections": [],
+              "links": [],
+              "config": {
+                "align": "center",
+                "valign": "middle",
+                "size": 16,
+                "color": {
+                  "fixed": "#ffffff"
+                },
+                "text": {
+                  "mode": "fixed",
+                  "fixed": ""
+                }
+              }
+            },
+            {
+              "name": "Front Right window",
+              "type": "rectangle",
+              "constraint": {
+                "horizontal": "center",
+                "vertical": "center"
+              },
+              "placement": {
+                "left": -63.0,
+                "top": 19.0,
+                "width": 5,
+                "height": 62,
+                "rotation": 0
+              },
+              "background": {
+                "color": {
+                  "field": "Front Right window",
+                  "fixed": "#5b6470"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "transparent"
+                },
+                "width": 0,
+                "radius": 2
+              },
+              "connections": [],
+              "links": [],
+              "config": {
+                "align": "center",
+                "valign": "middle",
+                "size": 16,
+                "color": {
+                  "fixed": "#ffffff"
+                },
+                "text": {
+                  "mode": "fixed",
+                  "fixed": ""
+                }
+              }
+            },
+            {
+              "name": "Front Right tyre",
+              "type": "metric-value",
+              "constraint": {
+                "horizontal": "center",
+                "vertical": "center"
+              },
+              "placement": {
+                "left": -144.0,
+                "top": 127.0,
+                "width": 78,
+                "height": 30,
+                "rotation": 0
+              },
+              "background": {
+                "color": {
+                  "field": "Front Right status",
+                  "fixed": "#5b6470"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "transparent"
+                },
+                "width": 0,
+                "radius": 8
+              },
+              "connections": [],
+              "links": [],
+              "config": {
+                "align": "center",
+                "valign": "middle",
+                "size": 17,
+                "color": {
+                  "fixed": "#0b0e13"
+                },
+                "text": {
+                  "mode": "field",
+                  "field": "Front Right tyre",
+                  "fixed": ""
+                }
+              }
+            },
+            {
+              "name": "Rear Right door",
+              "type": "rectangle",
+              "constraint": {
+                "horizontal": "center",
+                "vertical": "center"
+              },
+              "placement": {
+                "left": -91.0,
+                "top": -70.0,
+                "width": 9,
+                "height": 84,
+                "rotation": 0
+              },
+              "background": {
+                "color": {
+                  "field": "Rear Right door",
+                  "fixed": "#5b6470"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "transparent"
+                },
+                "width": 0,
+                "radius": 4
+              },
+              "connections": [],
+              "links": [],
+              "config": {
+                "align": "center",
+                "valign": "middle",
+                "size": 16,
+                "color": {
+                  "fixed": "#ffffff"
+                },
+                "text": {
+                  "mode": "fixed",
+                  "fixed": ""
+                }
+              }
+            },
+            {
+              "name": "Rear Right window",
+              "type": "rectangle",
+              "constraint": {
+                "horizontal": "center",
+                "vertical": "center"
+              },
+              "placement": {
+                "left": -63.0,
+                "top": -62.0,
+                "width": 5,
+                "height": 62,
+                "rotation": 0
+              },
+              "background": {
+                "color": {
+                  "field": "Rear Right window",
+                  "fixed": "#5b6470"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "transparent"
+                },
+                "width": 0,
+                "radius": 2
+              },
+              "connections": [],
+              "links": [],
+              "config": {
+                "align": "center",
+                "valign": "middle",
+                "size": 16,
+                "color": {
+                  "fixed": "#ffffff"
+                },
+                "text": {
+                  "mode": "fixed",
+                  "fixed": ""
+                }
+              }
+            },
+            {
+              "name": "Rear Right tyre",
+              "type": "metric-value",
+              "constraint": {
+                "horizontal": "center",
+                "vertical": "center"
+              },
+              "placement": {
+                "left": -144.0,
+                "top": -125.0,
+                "width": 78,
+                "height": 30,
+                "rotation": 0
+              },
+              "background": {
+                "color": {
+                  "field": "Rear Right status",
+                  "fixed": "#5b6470"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "transparent"
+                },
+                "width": 0,
+                "radius": 8
+              },
+              "connections": [],
+              "links": [],
+              "config": {
+                "align": "center",
+                "valign": "middle",
+                "size": 17,
+                "color": {
+                  "fixed": "#0b0e13"
+                },
+                "text": {
+                  "mode": "field",
+                  "field": "Rear Right tyre",
+                  "fixed": ""
+                }
+              }
+            },
+            {
+              "name": "Bonnet",
+              "type": "rectangle",
+              "constraint": {
+                "horizontal": "center",
+                "vertical": "center"
+              },
+              "placement": {
+                "left": 0.0,
+                "top": 226.0,
+                "width": 96,
+                "height": 8,
+                "rotation": 0
+              },
+              "background": {
+                "color": {
+                  "field": "Bonnet",
+                  "fixed": "#5b6470"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "transparent"
+                },
+                "width": 0,
+                "radius": 4
+              },
+              "connections": [],
+              "links": [],
+              "config": {
+                "align": "center",
+                "valign": "middle",
+                "size": 16,
+                "color": {
+                  "fixed": "#ffffff"
+                },
+                "text": {
+                  "mode": "fixed",
+                  "fixed": ""
+                }
+              }
+            },
+            {
+              "name": "Boot",
+              "type": "rectangle",
+              "constraint": {
+                "horizontal": "center",
+                "vertical": "center"
+              },
+              "placement": {
+                "left": 0.0,
+                "top": -226.0,
+                "width": 96,
+                "height": 8,
+                "rotation": 0
+              },
+              "background": {
+                "color": {
+                  "field": "Boot",
+                  "fixed": "#5b6470"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "transparent"
+                },
+                "width": 0,
+                "radius": 4
+              },
+              "connections": [],
+              "links": [],
+              "config": {
+                "align": "center",
+                "valign": "middle",
+                "size": 16,
+                "color": {
+                  "fixed": "#ffffff"
+                },
+                "text": {
+                  "mode": "fixed",
+                  "fixed": ""
+                }
+              }
+            },
+            {
+              "name": "Lock",
+              "type": "metric-value",
+              "constraint": {
+                "horizontal": "center",
+                "vertical": "center"
+              },
+              "placement": {
+                "left": 0.0,
+                "top": -26.0,
+                "width": 96,
+                "height": 34,
+                "rotation": 0
+              },
+              "background": {
+                "color": {
+                  "field": "Lock",
+                  "fixed": "#5b6470"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "transparent"
+                },
+                "width": 0,
+                "radius": 8
+              },
+              "connections": [],
+              "links": [],
+              "config": {
+                "align": "center",
+                "valign": "middle",
+                "size": 17,
+                "color": {
+                  "fixed": "#0b0e13"
+                },
+                "text": {
+                  "mode": "field",
+                  "field": "Lock",
+                  "fixed": ""
+                }
+              }
+            }
+          ]
+        }
+      },
       "id": 1,
-      "type": "stat",
-      "title": "Fuel Level",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 16
+      }
+    },
+    {
+      "id": 2,
+      "type": "gauge",
+      "title": "Fuel",
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
         "uid": "${datasource}"
       },
       "gridPos": {
-        "x": 0,
+        "x": 8,
         "y": 0,
-        "w": 4,
-        "h": 5
+        "w": 6,
+        "h": 8
       },
       "fieldConfig": {
         "defaults": {
@@ -67,22 +986,23 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#F2495C",
                 "value": null
               },
               {
-                "color": "orange",
+                "color": "#FF9830",
                 "value": 15
               },
               {
-                "color": "green",
+                "color": "#73BF69",
                 "value": 30
               }
             ]
           },
           "unit": "percent",
           "min": 0,
-          "max": 100
+          "max": 100,
+          "decimals": 0
         },
         "overrides": []
       },
@@ -107,17 +1027,13 @@
           "columns": [
             {
               "selector": "fuel_percent",
-              "text": "Fuel Level",
+              "text": "Fuel",
               "type": "number"
             }
           ]
         }
       ],
       "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
         "reduceOptions": {
           "values": false,
           "calcs": [
@@ -125,22 +1041,40 @@
           ],
           "fields": "/.*/"
         },
-        "textMode": "value"
+        "orientation": "auto",
+        "shape": "gauge",
+        "sizing": "auto",
+        "minVizWidth": 75,
+        "minVizHeight": 75,
+        "barWidthFactor": 0.5,
+        "barShape": "rounded",
+        "endpointMarker": "glow",
+        "segmentCount": 1,
+        "segmentSpacing": 0.3,
+        "textMode": "value",
+        "sparkline": false,
+        "showThresholdMarkers": true,
+        "showThresholdLabels": false,
+        "effects": {
+          "barGlow": true,
+          "centerGlow": true,
+          "gradient": true
+        }
       }
     },
     {
-      "id": 2,
-      "type": "stat",
-      "title": "Fuel Range",
+      "id": 3,
+      "type": "gauge",
+      "title": "Range",
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
         "uid": "${datasource}"
       },
       "gridPos": {
-        "x": 4,
+        "x": 14,
         "y": 0,
-        "w": 4,
-        "h": 5
+        "w": 5,
+        "h": 8
       },
       "fieldConfig": {
         "defaults": {
@@ -153,20 +1087,23 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#F2495C",
                 "value": null
               },
               {
-                "color": "orange",
+                "color": "#FF9830",
                 "value": 50
               },
               {
-                "color": "green",
+                "color": "#5794F2",
                 "value": 100
               }
             ]
           },
-          "unit": "lengthmi"
+          "unit": "lengthmi",
+          "min": 0,
+          "max": 450,
+          "decimals": 0
         },
         "overrides": []
       },
@@ -191,17 +1128,13 @@
           "columns": [
             {
               "selector": "fuel_range",
-              "text": "Fuel Range",
+              "text": "Range",
               "type": "number"
             }
           ]
         }
       ],
       "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
         "reduceOptions": {
           "values": false,
           "calcs": [
@@ -209,11 +1142,433 @@
           ],
           "fields": "/.*/"
         },
-        "textMode": "value"
+        "orientation": "auto",
+        "shape": "gauge",
+        "sizing": "auto",
+        "minVizWidth": 75,
+        "minVizHeight": 75,
+        "barWidthFactor": 0.5,
+        "barShape": "rounded",
+        "endpointMarker": "glow",
+        "segmentCount": 1,
+        "segmentSpacing": 0.3,
+        "textMode": "value",
+        "sparkline": false,
+        "showThresholdMarkers": true,
+        "showThresholdLabels": false,
+        "effects": {
+          "barGlow": true,
+          "centerGlow": true,
+          "gradient": true
+        }
       }
     },
     {
-      "id": 3,
+      "id": 4,
+      "type": "gauge",
+      "title": "Coolant",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 19,
+        "y": 0,
+        "w": 5,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "noValue": "Not sent",
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#5794F2",
+                "value": null
+              },
+              {
+                "color": "#73BF69",
+                "value": 70
+              },
+              {
+                "color": "#F2495C",
+                "value": 115
+              }
+            ]
+          },
+          "unit": "celsius",
+          "min": 0,
+          "max": 130,
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${datasource}"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "${api_url}/",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "vehicles",
+          "filters": [],
+          "columns": [
+            {
+              "selector": "coolant_celsius",
+              "text": "Coolant",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/"
+        },
+        "orientation": "auto",
+        "shape": "gauge",
+        "sizing": "auto",
+        "minVizWidth": 75,
+        "minVizHeight": 75,
+        "barWidthFactor": 0.5,
+        "barShape": "rounded",
+        "endpointMarker": "glow",
+        "segmentCount": 1,
+        "segmentSpacing": 0.3,
+        "textMode": "value",
+        "sparkline": false,
+        "showThresholdMarkers": true,
+        "showThresholdLabels": false,
+        "effects": {
+          "barGlow": true,
+          "centerGlow": true,
+          "gradient": true
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "gauge",
+      "title": "12V Charge",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 8,
+        "w": 4,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "noValue": "Not sent",
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#F2495C",
+                "value": null
+              },
+              {
+                "color": "#FF9830",
+                "value": 50
+              },
+              {
+                "color": "#73BF69",
+                "value": 70
+              }
+            ]
+          },
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${datasource}"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "${api_url}/",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "vehicles",
+          "filters": [],
+          "columns": [
+            {
+              "selector": "battery_percent",
+              "text": "12V Charge",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/"
+        },
+        "orientation": "auto",
+        "shape": "gauge",
+        "sizing": "auto",
+        "minVizWidth": 75,
+        "minVizHeight": 75,
+        "barWidthFactor": 0.5,
+        "barShape": "rounded",
+        "endpointMarker": "glow",
+        "segmentCount": 1,
+        "segmentSpacing": 0.3,
+        "textMode": "value",
+        "sparkline": false,
+        "showThresholdMarkers": true,
+        "showThresholdLabels": false,
+        "effects": {
+          "barGlow": true,
+          "centerGlow": true,
+          "gradient": true
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "gauge",
+      "title": "12V Voltage",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 4,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "noValue": "Not sent",
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#F2495C",
+                "value": null
+              },
+              {
+                "color": "#FF9830",
+                "value": 11.8
+              },
+              {
+                "color": "#73BF69",
+                "value": 12.2
+              }
+            ]
+          },
+          "unit": "volt",
+          "min": 10,
+          "max": 15,
+          "decimals": 1
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${datasource}"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "${api_url}/",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "vehicles",
+          "filters": [],
+          "columns": [
+            {
+              "selector": "battery_voltage",
+              "text": "12V Voltage",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/"
+        },
+        "orientation": "auto",
+        "shape": "gauge",
+        "sizing": "auto",
+        "minVizWidth": 75,
+        "minVizHeight": 75,
+        "barWidthFactor": 0.5,
+        "barShape": "rounded",
+        "endpointMarker": "glow",
+        "segmentCount": 1,
+        "segmentSpacing": 0.3,
+        "textMode": "value",
+        "sparkline": false,
+        "showThresholdMarkers": true,
+        "showThresholdLabels": false,
+        "effects": {
+          "barGlow": true,
+          "centerGlow": true,
+          "gradient": true
+        }
+      }
+    },
+    {
+      "id": 7,
+      "type": "gauge",
+      "title": "48V Battery Health",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 8,
+        "w": 4,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "noValue": "Not sent",
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#F2495C",
+                "value": null
+              },
+              {
+                "color": "#FF9830",
+                "value": 60
+              },
+              {
+                "color": "#73BF69",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${datasource}"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "${api_url}/",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "vehicles",
+          "filters": [],
+          "columns": [
+            {
+              "selector": "battery_48v_health",
+              "text": "48V Battery Health",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/"
+        },
+        "orientation": "auto",
+        "shape": "gauge",
+        "sizing": "auto",
+        "minVizWidth": 75,
+        "minVizHeight": 75,
+        "barWidthFactor": 0.5,
+        "barShape": "rounded",
+        "endpointMarker": "glow",
+        "segmentCount": 1,
+        "segmentSpacing": 0.3,
+        "textMode": "value",
+        "sparkline": false,
+        "showThresholdMarkers": true,
+        "showThresholdLabels": false,
+        "effects": {
+          "barGlow": true,
+          "centerGlow": true,
+          "gradient": true
+        }
+      }
+    },
+    {
+      "id": 8,
       "type": "stat",
       "title": "Odometer",
       "datasource": {
@@ -221,10 +1576,10 @@
         "uid": "${datasource}"
       },
       "gridPos": {
-        "x": 8,
-        "y": 0,
+        "x": 20,
+        "y": 8,
         "w": 4,
-        "h": 5
+        "h": 4
       },
       "fieldConfig": {
         "defaults": {
@@ -289,7 +1644,83 @@
       }
     },
     {
-      "id": 4,
+      "id": 9,
+      "type": "stat",
+      "title": "Average Miles a Week",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 20,
+        "y": 12,
+        "w": 4,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "noValue": "Not sent",
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "lengthmi"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${datasource}"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "${api_url}/",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "vehicles",
+          "filters": [],
+          "columns": [
+            {
+              "selector": "weekly_miles",
+              "text": "Average Miles a Week",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/"
+        },
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 10,
       "type": "stat",
       "title": "Door Lock Status",
       "datasource": {
@@ -297,10 +1728,10 @@
         "uid": "${datasource}"
       },
       "gridPos": {
-        "x": 12,
-        "y": 0,
+        "x": 0,
+        "y": 16,
         "w": 4,
-        "h": 5
+        "h": 4
       },
       "fieldConfig": {
         "defaults": {
@@ -395,7 +1826,7 @@
       }
     },
     {
-      "id": 5,
+      "id": 11,
       "type": "stat",
       "title": "Doors, Boot and Bonnet",
       "datasource": {
@@ -403,10 +1834,10 @@
         "uid": "${datasource}"
       },
       "gridPos": {
-        "x": 16,
-        "y": 0,
+        "x": 4,
+        "y": 16,
         "w": 4,
-        "h": 5
+        "h": 4
       },
       "fieldConfig": {
         "defaults": {
@@ -416,12 +1847,22 @@
           "noValue": "Waiting for car",
           "mappings": [
             {
+              "type": "value",
+              "options": {
+                "All closed": {
+                  "text": "All closed",
+                  "color": "green",
+                  "index": 0
+                }
+              }
+            },
+            {
               "type": "regex",
               "options": {
                 "pattern": ".* open$",
                 "result": {
                   "color": "orange",
-                  "index": 0
+                  "index": 1
                 }
               }
             }
@@ -430,7 +1871,7 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "#5b6470",
                 "value": null
               }
             ]
@@ -466,7 +1907,7 @@
         }
       ],
       "options": {
-        "colorMode": "value",
+        "colorMode": "background",
         "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
@@ -481,7 +1922,7 @@
       }
     },
     {
-      "id": 6,
+      "id": 12,
       "type": "stat",
       "title": "Windows and Sunroof",
       "datasource": {
@@ -489,10 +1930,10 @@
         "uid": "${datasource}"
       },
       "gridPos": {
-        "x": 20,
-        "y": 0,
+        "x": 8,
+        "y": 16,
         "w": 4,
-        "h": 5
+        "h": 4
       },
       "fieldConfig": {
         "defaults": {
@@ -502,12 +1943,22 @@
           "noValue": "Waiting for car",
           "mappings": [
             {
+              "type": "value",
+              "options": {
+                "All closed": {
+                  "text": "All closed",
+                  "color": "green",
+                  "index": 0
+                }
+              }
+            },
+            {
               "type": "regex",
               "options": {
                 "pattern": ".* open$",
                 "result": {
                   "color": "orange",
-                  "index": 0
+                  "index": 1
                 }
               }
             }
@@ -516,7 +1967,7 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "#5b6470",
                 "value": null
               }
             ]
@@ -552,7 +2003,7 @@
         }
       ],
       "options": {
-        "colorMode": "value",
+        "colorMode": "background",
         "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
@@ -567,343 +2018,7 @@
       }
     },
     {
-      "id": 7,
-      "type": "stat",
-      "title": "12V Battery",
-      "datasource": {
-        "type": "yesoreyeram-infinity-datasource",
-        "uid": "${datasource}"
-      },
-      "gridPos": {
-        "x": 0,
-        "y": 5,
-        "w": 4,
-        "h": 5
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "noValue": "Waiting for car",
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "red",
-                "value": null
-              },
-              {
-                "color": "orange",
-                "value": 11.8
-              },
-              {
-                "color": "green",
-                "value": 12.2
-              }
-            ]
-          },
-          "unit": "volt"
-        },
-        "overrides": []
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "yesoreyeram-infinity-datasource",
-            "uid": "${datasource}"
-          },
-          "type": "json",
-          "source": "url",
-          "parser": "backend",
-          "format": "table",
-          "url": "${api_url}/",
-          "url_options": {
-            "method": "GET",
-            "data": ""
-          },
-          "root_selector": "vehicles",
-          "filters": [],
-          "columns": [
-            {
-              "selector": "battery_voltage",
-              "text": "12V Battery",
-              "type": "number"
-            }
-          ]
-        }
-      ],
-      "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "values": false,
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "/.*/"
-        },
-        "textMode": "value"
-      }
-    },
-    {
-      "id": 8,
-      "type": "stat",
-      "title": "12V Charge",
-      "datasource": {
-        "type": "yesoreyeram-infinity-datasource",
-        "uid": "${datasource}"
-      },
-      "gridPos": {
-        "x": 4,
-        "y": 5,
-        "w": 4,
-        "h": 5
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "noValue": "Waiting for car",
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "red",
-                "value": null
-              },
-              {
-                "color": "orange",
-                "value": 50
-              },
-              {
-                "color": "green",
-                "value": 70
-              }
-            ]
-          },
-          "unit": "percent"
-        },
-        "overrides": []
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "yesoreyeram-infinity-datasource",
-            "uid": "${datasource}"
-          },
-          "type": "json",
-          "source": "url",
-          "parser": "backend",
-          "format": "table",
-          "url": "${api_url}/",
-          "url_options": {
-            "method": "GET",
-            "data": ""
-          },
-          "root_selector": "vehicles",
-          "filters": [],
-          "columns": [
-            {
-              "selector": "battery_percent",
-              "text": "12V Charge",
-              "type": "number"
-            }
-          ]
-        }
-      ],
-      "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "values": false,
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "/.*/"
-        },
-        "textMode": "value"
-      }
-    },
-    {
-      "id": 9,
-      "type": "stat",
-      "title": "48V Battery Health",
-      "datasource": {
-        "type": "yesoreyeram-infinity-datasource",
-        "uid": "${datasource}"
-      },
-      "gridPos": {
-        "x": 8,
-        "y": 5,
-        "w": 4,
-        "h": 5
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "noValue": "Not sent",
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "red",
-                "value": null
-              },
-              {
-                "color": "orange",
-                "value": 60
-              },
-              {
-                "color": "green",
-                "value": 80
-              }
-            ]
-          },
-          "unit": "percent"
-        },
-        "overrides": []
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "yesoreyeram-infinity-datasource",
-            "uid": "${datasource}"
-          },
-          "type": "json",
-          "source": "url",
-          "parser": "backend",
-          "format": "table",
-          "url": "${api_url}/",
-          "url_options": {
-            "method": "GET",
-            "data": ""
-          },
-          "root_selector": "vehicles",
-          "filters": [],
-          "columns": [
-            {
-              "selector": "battery_48v_health",
-              "text": "48V Battery Health",
-              "type": "number"
-            }
-          ]
-        }
-      ],
-      "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "values": false,
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "/.*/"
-        },
-        "textMode": "value"
-      }
-    },
-    {
-      "id": 10,
-      "type": "stat",
-      "title": "Coolant",
-      "datasource": {
-        "type": "yesoreyeram-infinity-datasource",
-        "uid": "${datasource}"
-      },
-      "gridPos": {
-        "x": 12,
-        "y": 5,
-        "w": 4,
-        "h": 5
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "noValue": "Not sent",
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "blue",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 70
-              },
-              {
-                "color": "red",
-                "value": 115
-              }
-            ]
-          },
-          "unit": "celsius"
-        },
-        "overrides": []
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "yesoreyeram-infinity-datasource",
-            "uid": "${datasource}"
-          },
-          "type": "json",
-          "source": "url",
-          "parser": "backend",
-          "format": "table",
-          "url": "${api_url}/",
-          "url_options": {
-            "method": "GET",
-            "data": ""
-          },
-          "root_selector": "vehicles",
-          "filters": [],
-          "columns": [
-            {
-              "selector": "coolant_celsius",
-              "text": "Coolant",
-              "type": "number"
-            }
-          ]
-        }
-      ],
-      "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "values": false,
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "/.*/"
-        },
-        "textMode": "value"
-      }
-    },
-    {
-      "id": 11,
+      "id": 13,
       "type": "stat",
       "title": "Alarm",
       "datasource": {
@@ -911,10 +2026,10 @@
         "uid": "${datasource}"
       },
       "gridPos": {
-        "x": 16,
-        "y": 5,
+        "x": 12,
+        "y": 16,
         "w": 4,
-        "h": 5
+        "h": 4
       },
       "fieldConfig": {
         "defaults": {
@@ -984,7 +2099,7 @@
         }
       ],
       "options": {
-        "colorMode": "value",
+        "colorMode": "background",
         "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
@@ -999,7 +2114,7 @@
       }
     },
     {
-      "id": 12,
+      "id": 14,
       "type": "stat",
       "title": "Movement",
       "datasource": {
@@ -1007,10 +2122,10 @@
         "uid": "${datasource}"
       },
       "gridPos": {
-        "x": 20,
-        "y": 5,
+        "x": 16,
+        "y": 16,
         "w": 4,
-        "h": 5
+        "h": 4
       },
       "fieldConfig": {
         "defaults": {
@@ -1075,7 +2190,7 @@
         }
       ],
       "options": {
-        "colorMode": "value",
+        "colorMode": "background",
         "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
@@ -1090,7 +2205,251 @@
       }
     },
     {
-      "id": 13,
+      "id": 15,
+      "type": "stat",
+      "title": "Car Warnings",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 20,
+        "y": 16,
+        "w": 4,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "noValue": "Not sent",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "None": {
+                  "text": "None",
+                  "color": "green",
+                  "index": 0
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "orange",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${datasource}"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "${api_url}/",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "vehicles",
+          "filters": [],
+          "columns": [
+            {
+              "selector": "warnings",
+              "text": "Car Warnings",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/"
+        },
+        "textMode": "value"
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Fuel Level Over Time",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${datasource}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "noValue": "No history yet",
+          "custom": {
+            "lineWidth": 3,
+            "fillOpacity": 45,
+            "showPoints": "never",
+            "spanNulls": true,
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "gradientMode": "opacity"
+          },
+          "min": 0,
+          "max": 100,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#73BF69"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": false,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${datasource}"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "${api_url}/history",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "filters": [],
+          "columns": [
+            {
+              "selector": "time",
+              "text": "Time",
+              "type": "timestamp"
+            },
+            {
+              "selector": "fuel_percent",
+              "text": "Fuel",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "id": 16,
+      "gridPos": {
+        "x": 0,
+        "y": 20,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Miles Driven Each Day",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${datasource}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "lengthmi",
+          "noValue": "No history yet",
+          "custom": {
+            "lineWidth": 0,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "drawStyle": "bars",
+            "lineInterpolation": "smooth",
+            "gradientMode": "hue",
+            "barWidthFactor": 0.7
+          },
+          "min": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#5794F2"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": false,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${datasource}"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "${api_url}/daily",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "filters": [],
+          "columns": [
+            {
+              "selector": "time",
+              "text": "Time",
+              "type": "timestamp"
+            },
+            {
+              "selector": "miles",
+              "text": "Miles",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "id": 17,
+      "gridPos": {
+        "x": 12,
+        "y": 20,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "id": 18,
       "type": "table",
       "title": "Tyres",
       "datasource": {
@@ -1099,9 +2458,9 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 10,
-        "w": 9,
-        "h": 7
+        "y": 28,
+        "w": 8,
+        "h": 8
       },
       "fieldConfig": {
         "defaults": {
@@ -1228,7 +2587,95 @@
       ]
     },
     {
-      "id": 14,
+      "type": "timeseries",
+      "title": "Tyre Pressures Over Time",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${datasource}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "pressurepsi",
+          "noValue": "No history yet",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "spanNulls": true,
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "gradientMode": "opacity"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${datasource}"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "${api_url}/history",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "filters": [],
+          "columns": [
+            {
+              "selector": "time",
+              "text": "Time",
+              "type": "timestamp"
+            },
+            {
+              "selector": "front_left_psi",
+              "text": "Front left",
+              "type": "number"
+            },
+            {
+              "selector": "front_right_psi",
+              "text": "Front right",
+              "type": "number"
+            },
+            {
+              "selector": "rear_left_psi",
+              "text": "Rear left",
+              "type": "number"
+            },
+            {
+              "selector": "rear_right_psi",
+              "text": "Rear right",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "id": 19,
+      "gridPos": {
+        "x": 8,
+        "y": 28,
+        "w": 8,
+        "h": 8
+      }
+    },
+    {
+      "id": 20,
       "type": "table",
       "title": "Servicing",
       "datasource": {
@@ -1236,10 +2683,10 @@
         "uid": "${datasource}"
       },
       "gridPos": {
-        "x": 9,
-        "y": 10,
-        "w": 9,
-        "h": 7
+        "x": 16,
+        "y": 28,
+        "w": 8,
+        "h": 8
       },
       "fieldConfig": {
         "defaults": {
@@ -1338,164 +2785,8 @@
       ]
     },
     {
-      "id": 15,
-      "type": "stat",
-      "title": "Car Warnings",
-      "datasource": {
-        "type": "yesoreyeram-infinity-datasource",
-        "uid": "${datasource}"
-      },
-      "gridPos": {
-        "x": 18,
-        "y": 10,
-        "w": 6,
-        "h": 7
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "noValue": "Not sent",
-          "mappings": [
-            {
-              "type": "value",
-              "options": {
-                "None": {
-                  "text": "None",
-                  "color": "green",
-                  "index": 0
-                }
-              }
-            }
-          ],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "orange",
-                "value": null
-              }
-            ]
-          }
-        },
-        "overrides": []
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "yesoreyeram-infinity-datasource",
-            "uid": "${datasource}"
-          },
-          "type": "json",
-          "source": "url",
-          "parser": "backend",
-          "format": "table",
-          "url": "${api_url}/",
-          "url_options": {
-            "method": "GET",
-            "data": ""
-          },
-          "root_selector": "vehicles",
-          "filters": [],
-          "columns": [
-            {
-              "selector": "warnings",
-              "text": "Car Warnings",
-              "type": "string"
-            }
-          ]
-        }
-      ],
-      "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "values": false,
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "/.*/"
-        },
-        "textMode": "value"
-      }
-    },
-    {
       "type": "timeseries",
-      "title": "Fuel History",
-      "datasource": {
-        "type": "yesoreyeram-infinity-datasource",
-        "uid": "${datasource}"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "percent",
-          "noValue": "No history yet",
-          "custom": {
-            "lineWidth": 2,
-            "fillOpacity": 8,
-            "showPoints": "auto",
-            "spanNulls": true
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "legend": {
-          "showLegend": false,
-          "displayMode": "list",
-          "placement": "bottom"
-        },
-        "tooltip": {
-          "mode": "multi"
-        }
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "yesoreyeram-infinity-datasource",
-            "uid": "${datasource}"
-          },
-          "type": "json",
-          "source": "url",
-          "parser": "backend",
-          "format": "table",
-          "url": "${api_url}/history",
-          "url_options": {
-            "method": "GET",
-            "data": ""
-          },
-          "root_selector": "",
-          "filters": [],
-          "columns": [
-            {
-              "selector": "time",
-              "text": "Time",
-              "type": "timestamp"
-            },
-            {
-              "selector": "fuel_percent",
-              "text": "Fuel",
-              "type": "number"
-            }
-          ]
-        }
-      ],
-      "id": 16,
-      "gridPos": {
-        "x": 0,
-        "y": 17,
-        "w": 8,
-        "h": 8
-      }
-    },
-    {
-      "type": "timeseries",
-      "title": "Mileage History",
+      "title": "Mileage Over Time",
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
         "uid": "${datasource}"
@@ -1505,10 +2796,17 @@
           "unit": "lengthmi",
           "noValue": "No history yet",
           "custom": {
-            "lineWidth": 2,
-            "fillOpacity": 8,
-            "showPoints": "auto",
-            "spanNulls": true
+            "lineWidth": 3,
+            "fillOpacity": 45,
+            "showPoints": "never",
+            "spanNulls": true,
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "gradientMode": "opacity"
+          },
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#5794F2"
           }
         },
         "overrides": []
@@ -1555,37 +2853,45 @@
           ]
         }
       ],
-      "id": 17,
+      "id": 21,
       "gridPos": {
-        "x": 8,
-        "y": 17,
-        "w": 8,
-        "h": 8
+        "x": 0,
+        "y": 36,
+        "w": 12,
+        "h": 7
       }
     },
     {
       "type": "timeseries",
-      "title": "Tyre Pressure History",
+      "title": "12V Battery Over Time",
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
         "uid": "${datasource}"
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "pressurepsi",
+          "unit": "volt",
           "noValue": "No history yet",
           "custom": {
-            "lineWidth": 2,
-            "fillOpacity": 8,
-            "showPoints": "auto",
-            "spanNulls": true
+            "lineWidth": 3,
+            "fillOpacity": 45,
+            "showPoints": "never",
+            "spanNulls": true,
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "gradientMode": "opacity"
+          },
+          "decimals": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#FF9830"
           }
         },
         "overrides": []
       },
       "options": {
         "legend": {
-          "showLegend": true,
+          "showLegend": false,
           "displayMode": "list",
           "placement": "bottom"
         },
@@ -1618,114 +2924,23 @@
               "type": "timestamp"
             },
             {
-              "selector": "front_left_psi",
-              "text": "Front left",
-              "type": "number"
-            },
-            {
-              "selector": "front_right_psi",
-              "text": "Front right",
-              "type": "number"
-            },
-            {
-              "selector": "rear_left_psi",
-              "text": "Rear left",
-              "type": "number"
-            },
-            {
-              "selector": "rear_right_psi",
-              "text": "Rear right",
+              "selector": "battery_voltage",
+              "text": "Voltage",
               "type": "number"
             }
           ]
         }
       ],
-      "id": 18,
+      "id": 22,
       "gridPos": {
-        "x": 16,
-        "y": 17,
-        "w": 8,
-        "h": 8
+        "x": 12,
+        "y": 36,
+        "w": 12,
+        "h": 7
       }
     },
     {
-      "id": 19,
-      "type": "stat",
-      "title": "Average Miles a Week",
-      "datasource": {
-        "type": "yesoreyeram-infinity-datasource",
-        "uid": "${datasource}"
-      },
-      "gridPos": {
-        "x": 0,
-        "y": 25,
-        "w": 4,
-        "h": 5
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "noValue": "Not sent",
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              }
-            ]
-          },
-          "unit": "lengthmi"
-        },
-        "overrides": []
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "yesoreyeram-infinity-datasource",
-            "uid": "${datasource}"
-          },
-          "type": "json",
-          "source": "url",
-          "parser": "backend",
-          "format": "table",
-          "url": "${api_url}/",
-          "url_options": {
-            "method": "GET",
-            "data": ""
-          },
-          "root_selector": "vehicles",
-          "filters": [],
-          "columns": [
-            {
-              "selector": "weekly_miles",
-              "text": "Average Miles a Week",
-              "type": "number"
-            }
-          ]
-        }
-      ],
-      "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "values": false,
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "/.*/"
-        },
-        "textMode": "value"
-      }
-    },
-    {
-      "id": 20,
+      "id": 23,
       "type": "stat",
       "title": "Miles to Next Service",
       "datasource": {
@@ -1733,10 +2948,10 @@
         "uid": "${datasource}"
       },
       "gridPos": {
-        "x": 4,
-        "y": 25,
+        "x": 0,
+        "y": 43,
         "w": 4,
-        "h": 5
+        "h": 4
       },
       "fieldConfig": {
         "defaults": {
@@ -1809,7 +3024,7 @@
       }
     },
     {
-      "id": 21,
+      "id": 24,
       "type": "stat",
       "title": "Tyre Check",
       "datasource": {
@@ -1817,10 +3032,10 @@
         "uid": "${datasource}"
       },
       "gridPos": {
-        "x": 8,
-        "y": 25,
+        "x": 4,
+        "y": 43,
         "w": 4,
-        "h": 5
+        "h": 4
       },
       "fieldConfig": {
         "defaults": {
@@ -1895,7 +3110,7 @@
       }
     },
     {
-      "id": 22,
+      "id": 25,
       "type": "stat",
       "title": "Last Update From Car",
       "datasource": {
@@ -1903,10 +3118,10 @@
         "uid": "${datasource}"
       },
       "gridPos": {
-        "x": 12,
-        "y": 25,
+        "x": 8,
+        "y": 43,
         "w": 4,
-        "h": 5
+        "h": 4
       },
       "fieldConfig": {
         "defaults": {
@@ -1971,7 +3186,7 @@
       }
     },
     {
-      "id": 23,
+      "id": 26,
       "type": "stat",
       "title": "BMW Connection",
       "datasource": {
@@ -1979,10 +3194,10 @@
         "uid": "${datasource}"
       },
       "gridPos": {
-        "x": 16,
-        "y": 25,
+        "x": 12,
+        "y": 43,
         "w": 4,
-        "h": 5
+        "h": 4
       },
       "fieldConfig": {
         "defaults": {
@@ -2087,7 +3302,7 @@
       }
     },
     {
-      "id": 24,
+      "id": 27,
       "type": "stat",
       "title": "BMW Requests",
       "datasource": {
@@ -2095,10 +3310,10 @@
         "uid": "${datasource}"
       },
       "gridPos": {
-        "x": 20,
-        "y": 25,
-        "w": 4,
-        "h": 5
+        "x": 16,
+        "y": 43,
+        "w": 8,
+        "h": 4
       },
       "fieldConfig": {
         "defaults": {
@@ -2193,7 +3408,7 @@
       }
     },
     {
-      "id": 25,
+      "id": 28,
       "type": "table",
       "title": "Vehicle Details",
       "datasource": {
@@ -2202,7 +3417,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 30,
+        "y": 47,
         "w": 24,
         "h": 4
       },

@@ -252,6 +252,8 @@ def test_dashboard_uses_fields_we_serve():
         root = target["root_selector"]
         if target["url"].endswith("/history"):
             served = store.history[0]
+        elif target["url"].endswith("/daily"):
+            served = app.daily_miles(store.history)[0]
         else:
             served = snapshot[root][0] if root else snapshot
         for column in target["columns"]:
@@ -315,3 +317,18 @@ def test_daily_limit(auth, monkeypatch):
     monkeypatch.setattr(app.urllib.request, "urlopen", lambda *a, **k: pytest.fail("asked BMW anyway"))
     with pytest.raises(app.ApiError):
         app.api_call(store, "GET", "/x")
+
+
+def test_car_picture_puts_the_driver_on_the_right_side(monkeypatch):
+    raw = {"vehicle.cabin.door.row1.driver.isOpen": {"value": "OPEN"}}
+    monkeypatch.setattr(app, "DRIVER_LEFT", False)
+    assert app.graphic(raw)["front_right_door"] == "Open"
+    monkeypatch.setattr(app, "DRIVER_LEFT", True)
+    assert app.graphic(raw)["front_left_door"] == "Open"
+    assert set(app.graphic({}).values()) == {"Unknown", "-"}
+
+
+def test_daily_miles():
+    rows = [("2026-01-01T09:00:00Z", 100), ("2026-01-01T18:00:00Z", 130), ("2026-01-03T09:00:00Z", 150)]
+    assert app.daily_miles([{"vin": VIN, "time": t, "mileage": m} for t, m in rows]) == [
+        {"time": "2026-01-01T12:00:00Z", "miles": 30}, {"time": "2026-01-03T12:00:00Z", "miles": 20}]

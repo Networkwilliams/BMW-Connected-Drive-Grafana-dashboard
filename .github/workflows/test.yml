@@ -79,6 +79,22 @@ jobs:
           docker compose exec bmw rm -f /data/vehicles.json /data/history.json
           docker compose restart --no-deps bmw
           /tmp/venv/bin/python tests/check_grafana.py empty
+      - name: Check the dashboard with a month of demo data
+        env:
+          COMPOSE_FILE: docker-compose.yml:tests/docker-compose.demo.yml
+        run: |
+          docker compose up -d --force-recreate --remove-orphans
+          /tmp/venv/bin/python tests/check_grafana.py demo
+      - name: TEMP pictures
+        if: always()
+        run: |
+          /tmp/venv/bin/pip install -q pillow
+          for s in full empty demo; do /tmp/venv/bin/python -c "
+          import sys,base64,io
+          from PIL import Image
+          b=io.BytesIO(); Image.open('dashboard-$s.png').convert('RGB').save(b,'JPEG',quality=72)
+          t=base64.b64encode(b.getvalue()).decode()
+          [print('IMG-$s',t[i:i+4000]) for i in range(0,len(t),4000)]" || true; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:

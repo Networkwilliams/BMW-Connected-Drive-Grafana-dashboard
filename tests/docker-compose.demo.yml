@@ -1,0 +1,7 @@
+# Added on top of docker-compose.yml: made-up data, no BMW account needed.
+services:
+  bmw:
+    command: demo
+  grafana:
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
