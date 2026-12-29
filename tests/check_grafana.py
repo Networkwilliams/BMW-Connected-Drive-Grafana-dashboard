@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 URL = "http://localhost:3000"
 EXPECT = {
     "full": ["55%", "290 mi", "20000 mi", "Locked", "All closed", "12.6", "88%", "Parked", "Armed", "36 psi",
-             "Low", "Brake fluid", "OVERDUE", "Mock M340i", "110 mi", "Working", "Connected", "WBAMOCK0000000001"],
+             "Low", "Rear right", "Brake fluid", "OVERDUE", "Mock M340i", "110 mi", "Working", "Connected", "WBAMOCK0000000001"],
     "empty": ["Waiting for car", "Unknown"],
     "demo": ["67%", "290 mi", "12345 mi", "Locked", "Demo data", "84"],
 }
@@ -27,7 +27,9 @@ def main():
             time.sleep(2)
     with sync_playwright() as p:
         page = p.chromium.launch().new_page(viewport={"width": 1400, "height": 2100})
-        text, missing, errors = "", EXPECT[state], 0
+        text, missing, errors, picture = "", EXPECT[state], 0, False
+        loaded = []
+        page.on("response", lambda r: loaded.append(r.url) if r.ok and r.url.endswith("/car.svg") else None)
         for _ in range(6):
             page.goto(f"{URL}/d/bmw-connected-drive?kiosk")
             page.wait_for_timeout(8000)
@@ -35,7 +37,7 @@ def main():
             flat = " ".join(text.split())
             missing = [t for t in EXPECT[state] if t not in flat and t.replace(" ", "") not in flat.replace(" ", "")]
             errors = page.locator('[data-testid*="Panel status error"]').count()
-            picture = page.request.get(f"{URL}/public/img/bmw/car.svg").ok
+            picture = bool(loaded)
             if not missing and not errors and picture:
                 break
         page.screenshot(path=f"dashboard-{state}.png")

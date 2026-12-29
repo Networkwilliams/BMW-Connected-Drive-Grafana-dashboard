@@ -289,7 +289,7 @@
                 },
                 "image": {
                   "mode": "fixed",
-                  "fixed": "img/bmw/car.svg"
+                  "fixed": "../img/bmw/car.svg"
                 },
                 "size": "contain"
               },
@@ -981,7 +981,30 @@
             "mode": "thresholds"
           },
           "noValue": "Waiting for car",
-          "mappings": [],
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "text": "Waiting for car",
+                  "color": "#5b6470",
+                  "index": 99
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "empty",
+                "result": {
+                  "text": "Waiting for car",
+                  "color": "#5b6470",
+                  "index": 98
+                }
+              }
+            }
+          ],
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -1082,7 +1105,30 @@
             "mode": "thresholds"
           },
           "noValue": "Waiting for car",
-          "mappings": [],
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "text": "Waiting for car",
+                  "color": "#5b6470",
+                  "index": 99
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "empty",
+                "result": {
+                  "text": "Waiting for car",
+                  "color": "#5b6470",
+                  "index": 98
+                }
+              }
+            }
+          ],
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -1183,7 +1229,30 @@
             "mode": "thresholds"
           },
           "noValue": "Not sent",
-          "mappings": [],
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "text": "Not sent",
+                  "color": "#5b6470",
+                  "index": 99
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "empty",
+                "result": {
+                  "text": "Not sent",
+                  "color": "#5b6470",
+                  "index": 98
+                }
+              }
+            }
+          ],
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -1284,7 +1353,30 @@
             "mode": "thresholds"
           },
           "noValue": "Not sent",
-          "mappings": [],
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "text": "Not sent",
+                  "color": "#5b6470",
+                  "index": 99
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "empty",
+                "result": {
+                  "text": "Not sent",
+                  "color": "#5b6470",
+                  "index": 98
+                }
+              }
+            }
+          ],
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -1385,7 +1477,30 @@
             "mode": "thresholds"
           },
           "noValue": "Not sent",
-          "mappings": [],
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "text": "Not sent",
+                  "color": "#5b6470",
+                  "index": 99
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "empty",
+                "result": {
+                  "text": "Not sent",
+                  "color": "#5b6470",
+                  "index": 98
+                }
+              }
+            }
+          ],
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -1486,7 +1601,30 @@
             "mode": "thresholds"
           },
           "noValue": "Not sent",
-          "mappings": [],
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "text": "Not sent",
+                  "color": "#5b6470",
+                  "index": 99
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "empty",
+                "result": {
+                  "text": "Not sent",
+                  "color": "#5b6470",
+                  "index": 98
+                }
+              }
+            }
+          ],
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -1587,7 +1725,30 @@
             "mode": "thresholds"
           },
           "noValue": "Waiting for car",
-          "mappings": [],
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "text": "Waiting for car",
+                  "color": "#5b6470",
+                  "index": 99
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "empty",
+                "result": {
+                  "text": "Waiting for car",
+                  "color": "#5b6470",
+                  "index": 98
+                }
+              }
+            }
+          ],
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -1646,7 +1807,7 @@
     {
       "id": 9,
       "type": "stat",
-      "title": "Average Miles a Week",
+      "title": "Weekly Average",
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
         "uid": "${datasource}"
@@ -1663,7 +1824,30 @@
             "mode": "thresholds"
           },
           "noValue": "Not sent",
-          "mappings": [],
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "text": "Not sent",
+                  "color": "#5b6470",
+                  "index": 99
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "empty",
+                "result": {
+                  "text": "Not sent",
+                  "color": "#5b6470",
+                  "index": 98
+                }
+              }
+            }
+          ],
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -1722,7 +1906,7 @@
     {
       "id": 10,
       "type": "stat",
-      "title": "Door Lock Status",
+      "title": "Locks",
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
         "uid": "${datasource}"
@@ -1769,13 +1953,35 @@
                   "index": 4
                 }
               }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "text": "Waiting for car",
+                  "color": "#5b6470",
+                  "index": 99
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "empty",
+                "result": {
+                  "text": "Waiting for car",
+                  "color": "#5b6470",
+                  "index": 98
+                }
+              }
             }
           ],
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "#5b6470",
                 "value": null
               }
             ]
@@ -1828,7 +2034,7 @@
     {
       "id": 11,
       "type": "stat",
-      "title": "Doors, Boot and Bonnet",
+      "title": "Doors and Boot",
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
         "uid": "${datasource}"
@@ -1863,6 +2069,28 @@
                 "result": {
                   "color": "orange",
                   "index": 1
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "text": "Waiting for car",
+                  "color": "#5b6470",
+                  "index": 99
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "empty",
+                "result": {
+                  "text": "Waiting for car",
+                  "color": "#5b6470",
+                  "index": 98
                 }
               }
             }
@@ -1924,7 +2152,7 @@
     {
       "id": 12,
       "type": "stat",
-      "title": "Windows and Sunroof",
+      "title": "Windows",
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
         "uid": "${datasource}"
@@ -1959,6 +2187,28 @@
                 "result": {
                   "color": "orange",
                   "index": 1
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "text": "Waiting for car",
+                  "color": "#5b6470",
+                  "index": 99
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "empty",
+                "result": {
+                  "text": "Waiting for car",
+                  "color": "#5b6470",
+                  "index": 98
                 }
               }
             }
@@ -2057,13 +2307,35 @@
                   "index": 2
                 }
               }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "text": "Waiting for car",
+                  "color": "#5b6470",
+                  "index": 99
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "empty",
+                "result": {
+                  "text": "Waiting for car",
+                  "color": "#5b6470",
+                  "index": 98
+                }
+              }
             }
           ],
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "#5b6470",
                 "value": null
               }
             ]
@@ -2148,13 +2420,35 @@
                   "index": 1
                 }
               }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "text": "Waiting for car",
+                  "color": "#5b6470",
+                  "index": 99
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "empty",
+                "result": {
+                  "text": "Waiting for car",
+                  "color": "#5b6470",
+                  "index": 98
+                }
+              }
             }
           ],
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "#5b6470",
                 "value": null
               }
             ]
@@ -2234,13 +2528,45 @@
                   "index": 0
                 }
               }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": ".+",
+                "result": {
+                  "color": "orange",
+                  "index": 50
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "text": "Not sent",
+                  "color": "#5b6470",
+                  "index": 99
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "empty",
+                "result": {
+                  "text": "Not sent",
+                  "color": "#5b6470",
+                  "index": 98
+                }
+              }
             }
           ],
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "orange",
+                "color": "#5b6470",
                 "value": null
               }
             ]
@@ -2465,7 +2791,8 @@
       "fieldConfig": {
         "defaults": {
           "custom": {
-            "align": "auto"
+            "align": "auto",
+            "minWidth": 50
           },
           "noValue": "-"
         },
@@ -2531,6 +2858,18 @@
                 }
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Temperature"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Temp"
+              }
+            ]
           }
         ]
       },
@@ -2584,6 +2923,22 @@
             }
           ]
         }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "Wheel": 0,
+              "Pressure": 1,
+              "Target": 2,
+              "Temperature": 3,
+              "Status": 4
+            },
+            "excludeByName": {},
+            "renameByName": {}
+          }
+        }
       ]
     },
     {
@@ -2604,10 +2959,77 @@
             "spanNulls": true,
             "drawStyle": "line",
             "lineInterpolation": "smooth",
-            "gradientMode": "opacity"
-          }
+            "gradientMode": "opacity",
+            "axisSoftMin": 30,
+            "axisSoftMax": 42
+          },
+          "color": {
+            "mode": "palette-classic-by-name"
+          },
+          "decimals": 0
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Front left"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Front right"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#73BF69"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Rear left"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9830"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Rear right"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#B877D9"
+                }
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "legend": {
@@ -2691,7 +3113,8 @@
       "fieldConfig": {
         "defaults": {
           "custom": {
-            "align": "auto"
+            "align": "auto",
+            "minWidth": 50
           },
           "noValue": "-"
         },
@@ -2781,6 +3204,21 @@
               "type": "string"
             }
           ]
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "Item": 0,
+              "Status": 1,
+              "Due": 2,
+              "Distance left": 3
+            },
+            "excludeByName": {},
+            "renameByName": {}
+          }
         }
       ]
     },
@@ -2879,7 +3317,9 @@
             "spanNulls": true,
             "drawStyle": "line",
             "lineInterpolation": "smooth",
-            "gradientMode": "opacity"
+            "gradientMode": "opacity",
+            "axisSoftMin": 11.5,
+            "axisSoftMax": 14.5
           },
           "decimals": 1,
           "color": {
@@ -2942,7 +3382,7 @@
     {
       "id": 23,
       "type": "stat",
-      "title": "Miles to Next Service",
+      "title": "Next Service In",
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
         "uid": "${datasource}"
@@ -2959,7 +3399,30 @@
             "mode": "thresholds"
           },
           "noValue": "Not sent",
-          "mappings": [],
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "text": "Not sent",
+                  "color": "#5b6470",
+                  "index": 99
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "empty",
+                "result": {
+                  "text": "Not sent",
+                  "color": "#5b6470",
+                  "index": 98
+                }
+              }
+            }
+          ],
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -3053,13 +3516,45 @@
                   "index": 0
                 }
               }
+            },
+            {
+              "type": "regex",
+              "options": {
+                "pattern": ".+",
+                "result": {
+                  "color": "orange",
+                  "index": 50
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "text": "Not sent",
+                  "color": "#5b6470",
+                  "index": 99
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "empty",
+                "result": {
+                  "text": "Not sent",
+                  "color": "#5b6470",
+                  "index": 98
+                }
+              }
             }
           ],
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "orange",
+                "color": "#5b6470",
                 "value": null
               }
             ]
@@ -3112,7 +3607,7 @@
     {
       "id": 25,
       "type": "stat",
-      "title": "Last Update From Car",
+      "title": "Last Update",
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
         "uid": "${datasource}"
@@ -3129,7 +3624,30 @@
             "mode": "thresholds"
           },
           "noValue": "Waiting for car",
-          "mappings": [],
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "text": "Waiting for car",
+                  "color": "#5b6470",
+                  "index": 99
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "empty",
+                "result": {
+                  "text": "Waiting for car",
+                  "color": "#5b6470",
+                  "index": 98
+                }
+              }
+            }
+          ],
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -3245,13 +3763,35 @@
                   "index": 6
                 }
               }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "text": "App not running",
+                  "color": "#5b6470",
+                  "index": 99
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "empty",
+                "result": {
+                  "text": "App not running",
+                  "color": "#5b6470",
+                  "index": 98
+                }
+              }
             }
           ],
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "#5b6470",
                 "value": null
               }
             ]
@@ -3351,13 +3891,35 @@
                   "index": 4
                 }
               }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "text": "App not running",
+                  "color": "#5b6470",
+                  "index": 99
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "empty",
+                "result": {
+                  "text": "App not running",
+                  "color": "#5b6470",
+                  "index": 98
+                }
+              }
             }
           ],
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "#5b6470",
                 "value": null
               }
             ]
@@ -3424,7 +3986,8 @@
       "fieldConfig": {
         "defaults": {
           "custom": {
-            "align": "auto"
+            "align": "auto",
+            "minWidth": 50
           },
           "noValue": "-"
         },
@@ -3489,6 +4052,24 @@
               "type": "timestamp"
             }
           ]
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "Name": 0,
+              "Model": 1,
+              "Colour": 2,
+              "Built": 3,
+              "VIN": 4,
+              "Climate": 5,
+              "Last update": 6
+            },
+            "excludeByName": {},
+            "renameByName": {}
+          }
         }
       ]
     }
