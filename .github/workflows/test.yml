@@ -79,6 +79,12 @@ jobs:
           docker compose exec bmw rm -f /data/vehicles.json /data/history.json
           docker compose restart --no-deps bmw
           /tmp/venv/bin/python tests/check_grafana.py empty
+      - name: Check the dashboard with a month of demo data
+        env:
+          COMPOSE_FILE: docker-compose.yml:tests/docker-compose.demo.yml
+        run: |
+          docker compose up -d --force-recreate --remove-orphans
+          /tmp/venv/bin/python tests/check_grafana.py demo
       - uses: actions/upload-artifact@v4
         if: always()
         with:
