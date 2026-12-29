@@ -11,7 +11,8 @@ from playwright.sync_api import sync_playwright
 URL = "http://localhost:3000"
 EXPECT = {
     "full": ["55%", "290 mi", "20000 mi", "Locked", "All closed", "12.6", "88%", "Parked", "Armed", "36 psi",
-             "Low", "Rear right", "Brake fluid", "OVERDUE", "Mock M340i", "110 mi", "Working", "Connected", "WBAMOCK0000000001"],
+             "Low", "Rear right", "Brake fluid", "OVERDUE", "Mock M340i", "110 mi", "Working", "Connected",
+             "WBAMOCK0000000001"],
     "empty": ["Waiting for car", "Unknown"],
     "demo": ["67%", "290 mi", "12345 mi", "Locked", "Demo data", "84"],
 }

@@ -1,15 +1,39 @@
 services:
-  bmw:
+  # Older versions ran as root. This hands their saved data to the ordinary user.
+  permissions:
+    image: &image ghcr.io/networkwilliams/bmw-connected-drive-grafana-dashboard:latest
     build: .
+    user: "0:0"
+    entrypoint: ["chown", "-R", "10001:10001", "/data"]
+    network_mode: none
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_READ_SEARCH]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - bmw-data:/data
+
+  bmw:
+    image: *image
+    build: .
+    depends_on:
+      permissions:
+        condition: service_completed_successfully
     env_file: .env
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
     ports:
-      - "8898:8898"
+      # Only this computer can read the data, unless BMW_BIND is changed in .env
+      - "${BMW_BIND:-127.0.0.1}:8898:8898"
     volumes:
       - bmw-data:/data
     restart: unless-stopped
 
   grafana:
     image: grafana/grafana:13.4.1
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
     depends_on:
       - bmw
     environment:

@@ -674,10 +674,10 @@ def poll_once(store):
 
     run("vehicles", 7 * day if store.api.get("vins") else 3600, vehicles)
     for vin in store.api.get("vins", []):
-        run(f"tyres {vin}", day, lambda: fetch_tyre_health(store, vin))
-        run(f"details {vin}", 7 * day, lambda: fetch_details(store, vin))
-        run(f"service {vin}", day, lambda: fetch(store, vin, "Home dashboard service", SERVICE_FIELDS))
-        run(f"data {vin}", API_POLL_MINUTES * 60, lambda: fetch(store, vin, "Home dashboard", API_FIELDS))
+        run(f"tyres {vin}", day, lambda vin=vin: fetch_tyre_health(store, vin))
+        run(f"details {vin}", 7 * day, lambda vin=vin: fetch_details(store, vin))
+        run(f"service {vin}", day, lambda vin=vin: fetch(store, vin, "Home dashboard service", SERVICE_FIELDS))
+        run(f"data {vin}", API_POLL_MINUTES * 60, lambda vin=vin: fetch(store, vin, "Home dashboard", API_FIELDS))
 
 
 def poll_forever(store):
@@ -722,7 +722,7 @@ def make_server(store, port=PORT):
         def log_message(self, *args):
             pass
 
-    return ThreadingHTTPServer(("0.0.0.0", port), Handler)
+    return ThreadingHTTPServer(("0.0.0.0", port), Handler)  # noqa: S104 - limited by Docker's port setting
 
 
 def demo_store():
@@ -751,7 +751,7 @@ def demo_store():
             {"id": 1, "title": "Engine oil", "status": "OK", "date": "2027-09",
              "unitOfLengthRemaining": "6200"},
             {"id": 3, "title": "Brake fluid", "status": "PENDING", "date": "2027-01"}]), None),
-        **{key: ("CLOSED", None) for key in (*DOORS, *WINDOWS)},
+        **dict.fromkeys((*DOORS, *WINDOWS), ("CLOSED", None)),
         **{prefix + part: value for prefix in WHEELS.values() for part, value in (
             ("pressure", (248, "kPa")), ("pressureTarget", (250, "kPa")), ("temperature", (12, "Celsius")))},
     }

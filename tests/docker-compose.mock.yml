@@ -4,7 +4,7 @@ services:
   mock:
     image: python:3.13
     working_dir: /tests
-    command: sh -c "pip install -q amqtt paho-mqtt && python -c 'import mock_bmw; mock_bmw.main()'"
+    command: sh -c "pip install -q amqtt==0.12.2 paho-mqtt==2.2.0 && python -c 'import mock_bmw; mock_bmw.main()'"
     environment:
       MOCK_HOST: mock
     volumes:

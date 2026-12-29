@@ -156,10 +156,10 @@ def car_data():
         "vehicle.vehicle.travelledDistance": (20000, "mi"),
         "vehicle.drivetrain.fuelSystem.level": (55, "%"),
         "vehicle.cabin.door.lock.status": ("SECURED", None),
-        **{key: ("CLOSED", None) for key in (
+        **dict.fromkeys((
             "vehicle.cabin.door.row1.driver.isOpen", "vehicle.cabin.door.row1.passenger.isOpen",
             "vehicle.cabin.door.row2.driver.isOpen", "vehicle.cabin.door.row2.passenger.isOpen",
-            "vehicle.body.trunk.isOpen", "vehicle.body.hood.isOpen")},
+            "vehicle.body.trunk.isOpen", "vehicle.body.hood.isOpen"), ("CLOSED", None)),
     }
     now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     return json.dumps({"vin": VIN, "data": {

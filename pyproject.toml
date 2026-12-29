@@ -1,0 +1,12 @@
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+# S is the security rule set (Bandit); B finds likely bugs
+select = ["E", "F", "W", "I", "B", "UP", "S", "C4"]
+
+[tool.ruff.lint.per-file-ignores]
+# Web addresses come from fixed settings, never from outside input
+"bmw_cardata.py" = ["S310"]
+# Tests assert things, run fixed local commands and use made-up tokens
+"tests/*" = ["S101", "S104", "S105", "S106", "S310", "S603", "S607"]

@@ -76,7 +76,7 @@ The sign-in is remembered, so you only do this again if the app is off for more 
 
 Check it at `http://localhost:8898`. It asks BMW for the last known values within a minute or so of signing in. Your car may not support every field, and those panels stay empty.
 
-To try it without a car: `docker compose run --rm -p 8898:8898 bmw demo`
+To try it without a car: `docker compose run --rm -p 127.0.0.1:8898:8898 bmw demo`
 
 ## 3. Open the dashboard
 
@@ -119,20 +119,33 @@ It creates two "containers" in CarData, named `Home dashboard` and `Home dashboa
 ## Security
 
 - Keep `.env` and `data/` out of Git. `.gitignore` already does this.
-- The service has no password and shows your VIN, so keep it on your home network.
+- The data service has no password and shows your VIN, so only this computer can open it. If Grafana runs on another computer, set `BMW_BIND=0.0.0.0` in `.env`.
+- The app runs as an ordinary user in a read-only container.
 - Location is left out unless you set `SHOW_LOCATION=true` and select the location fields with BMW.
 
-## Tests
+## Tests and pipeline
 
 ```bash
-pip install -r requirements.txt pytest amqtt
-pytest
+pip install -r requirements.txt -r requirements-dev.txt
+ruff check . && pytest
 ```
 
-They run against a pretend BMW sign-in server and message broker.
+GitHub Actions runs the **CI/CD** pipeline on every branch and pull request:
 
-GitHub Actions runs them on every push and pull request, then builds the Docker image and checks that it starts with demo data. It also runs the finished app against a mock BMW (`tests/mock_bmw.py`): sign-in, live data, renewing the sign-in, and a restart. Then it opens the Grafana dashboard in a browser and checks the values on it. To run it by hand: **Actions > Test > Run workflow**.
+| Job | What it checks |
+|---|---|
+| lint | Style, likely bugs and insecure code (Ruff) |
+| unit tests | The app's logic, with at least 75% of the code covered |
+| security checks | Checkov, Zizmor and known flaws in Python packages |
+| CodeQL | Deeper security analysis of the Python code and workflows |
+| build and scan image | The image builds, runs without root and has no serious fixable flaws (Grype) |
+| mock BMW connection | The whole app against a pretend BMW, with the dashboard opened in a browser |
+| pipeline passed | Succeeds only if all of the above did |
+
+On `main` only, a passing run then publishes the image to GitHub's container registry for Intel and Apple/ARM computers.
+
+To make sure nothing reaches `main` untested, add a ruleset under **Settings > Rules > Rulesets** that targets `main`, requires a pull request, and requires the **pipeline passed** check. Dependabot suggests updates weekly.
 
 **Actions > BMW reachable > Run workflow** checks that BMW's real servers respond. It uses no account, so it can't show whether your own sign-in or car works.
 
-Neither workflow needs secrets. **Never type a password into a workflow**: this repo is public, so its run logs are too. The app itself runs on your own network, not in GitHub Actions, because it has to stay on to receive data and Grafana has to reach it.
+**Never type a password into a workflow**: this repo is public, so its run logs are too. The app itself runs on your own network, because it has to stay on to receive data.
